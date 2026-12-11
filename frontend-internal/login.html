@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Masuk Portal Internal | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-layar">
+    <aside class="auth-branding auth-branding-internal">
+      <div>
+        <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+        <h1>Portal Petugas &amp; Admin<span class="label-internal">Internal</span></h1>
+        <p>Area kerja petugas unit kerja dan administrator SIPENA BPS. Halaman ini terpisah dari kanal pengaduan masyarakat dan dibatasi jaringan internal.</p>
+        <ul>
+          <li><i data-lucide="inbox"></i> Petugas melihat dan menangani tiket yang didisposisikan ke unitnya.</li>
+          <li><i data-lucide="clipboard-check"></i> Admin memverifikasi, mendisposisi, dan dapat menyesuaikan urgensi tiket.</li>
+          <li><i data-lucide="bar-chart-3"></i> Admin memantau dashboard, laporan tindak lanjut, dan data master.</li>
+        </ul>
+      </div>
+      <p class="kecil" style="opacity:.7">Akses terbatas &middot; seluruh aktivitas tercatat pada riwayat tiket</p>
+    </aside>
+
+    <main class="auth-panel">
+      <h2>Masuk Petugas/Admin</h2>
+      <p class="petunjuk">Gunakan akun internal BPS yang diberikan administrator.</p>
+
+      <form id="form-staf" novalidate>
+        <div class="form-grup">
+          <label for="email" class="wajib">Email Instansi</label>
+          <input type="email" id="email" name="email" class="input" placeholder="nama@bpsbandarlampung.id" autocomplete="email" required>
+          <div class="pesan-error" id="error-email"></div>
+        </div>
+        <div class="form-grup">
+          <label for="kata_sandi" class="wajib">Kata Sandi</label>
+          <input type="password" id="kata_sandi" name="kata_sandi" class="input" placeholder="Kata sandi Anda" autocomplete="current-password" required>
+          <div class="pesan-error" id="error-kata_sandi"></div>
+        </div>
+        <button type="submit" class="tombol tombol-primer tombol-blok" id="tombol-staf">Masuk Portal Internal</button>
+      </form>
+
+      <div class="auth-ekstra">
+        <div class="pemisah kecil teks-abu">Akun dinonaktifkan atau terkunci? Hubungi administrator SIPENA.</div>
+        <div class="pemisah kecil teks-abu">Warga masyarakat tidak masuk di sini — gunakan kanal pengaduan publik BPS.</div>
+      </div>
+    </main>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/staff-masuk.js" defer></script>
+</body>
+</html>

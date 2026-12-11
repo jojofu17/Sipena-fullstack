@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panduan Petugas &amp; Admin | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Panduan Petugas &amp; Admin</h1>
+      </header>
+
+      <main class="isi-staf panduan-wrap">
+        <div class="kartu panduan-blok">
+          <h2><i data-lucide="users" style="vertical-align:-4px"></i> Peran di Portal Internal</h2>
+          <p>Portal ini adalah area kerja internal BPS. Halaman masyarakat (kanal pengaduan publik) berada di domain/port terpisah dan tidak dapat diakses dari sini.</p>
+          <div class="grid-tips">
+            <div class="kartu-mini"><i data-lucide="ticket"></i><div><b>Petugas unit kerja</b> — melihat tiket yang didisposisikan ke unitnya/dirinya, mengubah status, membalas pelapor, mencatat tindak lanjut dengan dokumentasi.</div></div>
+            <div class="kartu-mini"><i data-lucide="clipboard-check"></i><div><b>Administrator</b> — memverifikasi/menolak tiket Baru dan mendisposisikan ke unit/petugas (prioritas = pilihan pelapor, final; tidak diubah admin), memantau dashboard &amp; laporan, mengelola data master dan pengguna. Admin juga dapat membalas tiket untuk kebutuhan supervisi.</div></div>
+          </div>
+          <div class="callout callout-info"><i data-lucide="shield"></i>
+            <span>Seluruh aktivitas (verifikasi, perubahan status, tanggapan) tercatat pada <b>riwayat tiket</b> lengkap dengan nama dan waktu — jejak audit bawaan sistem.</span>
+          </div>
+        </div>
+
+        <!-- ===== SOP & Kategori ===== -->
+        <section class="kartu panduan-blok" id="sop">
+          <h2><span class="no-panduan">1</span> SOP Pengaduan &amp; Kategori Laporan</h2>
+          <div class="panduan-status">
+            <div><span class="badge badge-status-baru">1. Tulis Laporan</span><p>Pelapor menulis keluhan/aspirasi secara jelas dan lengkap. Identitas wajib (minimal): nama lengkap, nomor telepon/WhatsApp aktif, email aktif, dan alamat domisili — minimal kabupaten/kota + provinsi. Pada portal publik identitas ini dijaga lewat biodata wajib.</p></div>
+            <div><span class="badge badge-status-diverifikasi">2. Verifikasi (maks. 3 hari kerja)</span><p>Admin memeriksa laporan setiap hari kerja: kejelasan substansi, kelengkapan identitas, dan bukti pendukung. Bila lengkap, teruskan ke unit berwenang paling lambat 3 hari kerja; bila tidak lengkap, kembalikan/minta pelapor melengkapi data. Admin dapat menyesuaikan urgensi saat verifikasi.</p></div>
+            <div><span class="badge badge-status-diproses">3. Tindak Lanjut (maks. 5 hari kerja)</span><p>Unit berwenang menganalisis substansi, berkoordinasi internal/pengecekan lapangan, menyusun jawaban, lalu mengunggah bukti tindak lanjut dan membalas laporan di sistem paling lambat 5 hari kerja sejak laporan diteruskan.</p></div>
+            <div><span class="badge badge-status-baru">4. Tanggapan Pelapor</span><p>Tiket ditutup otomatis bila tidak ada balasan pelapor dalam 3 hari kerja setelah catatan tindak lanjut atau 5 hari kerja setelah balasan petugas. Bila pelapor membalas, timer batal dan tiket ditinjau kembali.</p></div>
+            <div><span class="badge badge-status-selesai">5. Selesai</span><p>Tiket ditutup oleh petugas/admin setelah tindak lanjut tuntas, atau otomatis karena batas balasan terlewati. Petugas yang tidak dapat menjawab dapat mengembalikan tiket ke admin untuk diselesaikan.</p></div>
+          </div>
+          <p style="margin:14px 0 8px"><b>Kategori tiket &amp; kanal WBS</b> (kategori dikelola di Data Master &rarr; Kategori):</p>
+          <ul class="daftar-centang">
+            <li><i data-lucide="shield"></i> <b>Whistleblowing System (WBS)</b> — kategori kanal tautan. Form pelapor menampilkan tautan <a href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener">WBS pusat BPS</a>; pelapor mengirim laporan di sana lalu mengonfirmasi "sudah membuka" lewat SIPENA. Tiketnya otomatis diterima (Diverifikasi) dan masuk ke <b>Daftar Pengaduan</b> seperti pengaduan biasa (nama pelapor tetap tampil) tanpa disposisi ke petugas; admin cukup menandai selesai.</li>
+            <li><i data-lucide="message-square-warning"></i> <b>Pengaduan</b> — keluhan atas layanan, data, atau sistem BPS yang dirasa bermasalah.</li>
+            <li><i data-lucide="lightbulb"></i> <b>Aspirasi</b> — usulan perbaikan dan masukan pengembangan layanan.</li>
+            <li><i data-lucide="file-search"></i> <b>Permintaan Informasi</b> — permohonan data statistik dan informasi resmi.</li>
+          </ul>
+          <div class="callout callout-info"><i data-lucide="ticket-plus"></i>
+            <span>Laporan yang masuk lewat kanal luar (tatap muka, WhatsApp, email, surat, telepon, SMS, media sosial) dicatat admin/petugas lewat menu <b>Tambah Pengaduan</b> sehingga rekapitulasi laporan mencakup seluruh kanal masukan.</span>
+          </div>
+          <div class="callout callout-perhatian"><i data-lucide="shield-alert"></i>
+            <span><b>Biodata pelapor hanya dapat dilihat Administrator</b> — tab <b>Pelapor &amp; Biodata</b> di Kelola Data Master. Petugas unit kerja tidak memiliki akses ke data pribadi pelapor (endpoint dijaga per peran).</span>
+          </div>
+        </section>
+
+    <!-- ===== SOP Dokumen Resmi ===== -->
+    <section class="kartu panduan-blok" id="sop-dokumen">
+      <h2><span class="no-panduan">2</span> SOP Penanganan Pengaduan (Dokumen Resmi)</h2>
+      <p>Ringkasan <b>Standard Operating Procedure (SOP) Penanganan Pengaduan</b> yang dijalankan
+        Unit PST BPS Kota Bandar Lampung melalui SIPENA. Ringkasan ini menjadi acuan resmi bagi
+        pelapor maupun petugas &mdash; seluruh batas waktu pada sistem mengikuti angka di bawah.</p>
+
+      <div class="grid-tips">
+        <div class="kartu-mini"><i data-lucide="book-open"></i><div><b>Pengertian.</b> Pengaduan adalah penyampaian keluhan, aspirasi, permintaan informasi, atau laporan dugaan penyimpangan masyarakat atas penyelenggaraan layanan statistik BPS yang disampaikan melalui kanal resmi.</div></div>
+        <div class="kartu-mini"><i data-lucide="target"></i><div><b>Tujuan.</b> Menjamin setiap laporan ditangani secara cepat, transparan, dan akuntabel: nomor tiket tercatat, status terpantau, batas waktu tiap tahap terukur, dan hasil tindak lanjut sampai kepada pelapor.</div></div>
+        <div class="kartu-mini"><i data-lucide="map"></i><div><b>Ruang Lingkup.</b> Empat kategori layanan: <b>Pengaduan</b>, <b>Aspirasi</b>, <b>Permintaan Informasi</b>, dan <b>Whistleblowing System (WBS)</b>. Kategori WBS menampilkan tautan <a href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener">WBS pusat BPS</a>; laporan dikirim di sana, konfirmasi "sudah membuka" dikirim lewat SIPENA dan direkap untuk internal. Laporan di luar lingkup (mis. kejahatan umum/sengketa warga) ditolak dengan alasan dan diarahkan ke instansi yang berwenang.</div></div>
+      </div>
+
+      <p style="margin:14px 0 8px"><b>Standar layanan per tahap</b> (SLA resmi menurut SOP):</p>
+      <div style="overflow-x:auto">
+        <table class="tabel">
+          <thead>
+            <tr><th>Tahap</th><th>Uraian</th><th>Batas Waktu</th><th>Output</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1. Penerimaan</b></td>
+              <td>Pelapor menyampaikan laporan dengan identitas wajib (nama lengkap, no. HP/WA, email, domisili) dan <b>lampiran bukti wajib</b> untuk kanal portal.</td>
+              <td>Langsung / otomatis</td>
+              <td>Nomor tiket <b>BPS-YYYYMMDD-XXXX</b> + status <b>Baru</b></td>
+            </tr>
+            <tr>
+              <td><b>2. Verifikasi</b></td>
+              <td>Admin memeriksa kejelasan substansi, kelengkapan identitas, dan bukti; laporan diteruskan ke unit berwenang atau ditolak dengan alasan tertulis.</td>
+              <td>Maksimal <b>3 hari kerja</b> sejak diterima</td>
+              <td>Status <b>Diverifikasi</b> + disposisi unit (urgensi dapat disesuaikan admin), atau <b>Ditolak</b> dengan alasan</td>
+            </tr>
+            <tr>
+              <td><b>3. Tindak lanjut</b></td>
+              <td>Unit berwenang menganalisis substansi, berkoordinasi/pengecekan, lalu membalas laporan disertai bukti tindak lanjut (foto/video dokumentasi).</td>
+              <td>Maksimal <b>5 hari kerja</b> sejak diteruskan</td>
+              <td>Balasan + dokumentasi pada tiket</td>
+            </tr>
+            <tr>
+              <td><b>4. Tanggapan pelapor</b></td>
+              <td>Pelapor menanggapi balasan. Bila sanggah, petugas meninjau kembali; bila tidak ada tanggapan hingga batas, tiket ditutup otomatis.</td>
+              <td><b>3 hari kerja</b> (setelah tindak lanjut) / <b>5 hari kerja</b> (setelah balasan)</td>
+              <td>Konfirmasi/sanggahan pelapor pada tiket</td>
+            </tr>
+            <tr>
+              <td><b>5. Penutupan</b></td>
+              <td>Tiket ditutup oleh petugas/admin setelah tindak lanjut tuntas, atau otomatis karena batas balasan terlewati.</td>
+              <td>&mdash;</td>
+              <td>Status <b>Selesai</b>; riwayat terarsip untuk evaluasi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin:14px 0 8px"><b>Kanal layanan resmi</b> (empat kanal manual dicatat staf, portal online otomatis):</p>
+      <ul class="daftar-centang">
+        <li><i data-lucide="monitor"></i> <b>Portal Online</b> &mdash; pelapor mendaftar dan membuat pengaduan langsung di portal publik SIPENA (identitas terjaga lewat biodata wajib).</li>
+        <li><i data-lucide="users"></i> <b>Tatap Muka</b> &mdash; laporan disampaikan di loket PST; staf mencatatnya lewat menu Tambah Pengaduan.</li>
+        <li><i data-lucide="message-circle"></i> <b>WhatsApp</b> &mdash; laporan melalui WhatsApp resmi PST; tangkapan layar percakapan dilampirkan.</li>
+        <li><i data-lucide="mail"></i> <b>Email</b> &mdash; laporan melalui email resmi PST; isi surat elektronik direkap ke tiket.</li>
+        <li><i data-lucide="file-text"></i> <b>Surat</b> &mdash; laporan tertulis resmi; dokumen dipindai sebagai lampiran bukti.</li>
+      </ul>
+      <div class="callout callout-info"><i data-lucide="paperclip"></i>
+        <span><b>Lampiran bukti wajib bagi pelapor</b> pada kanal portal: minimal <b>1 berkas</b> (JPG, PNG, atau PDF; maksimal 3 berkas) &mdash; pengaduan tanpa bukti tidak dapat dikirim. Kanal lain (SMS, telepon, media sosial) <b>tidak</b> merupakan kanal resmi penerimaan laporan.</span>
+      </div>
+      <div class="callout callout-perhatian"><i data-lucide="gauge"></i>
+        <span><b>Indikator kinerja layanan</b> yang dipantau pada dashboard dan laporan: persentase tiket terverifikasi &le; 3 hari, persentase tindak lanjut &le; 5 hari, dan rata-rata hari penyelesaian. Rekapitulasi dievaluasi berkala sebagai bahan perbaikan layanan.</span>
+      </div>
+    </section>
+
+
+        <!-- ===== Alur admin ===== -->
+        <section class="kartu panduan-blok" id="alur-admin">
+          <h2><span class="no-panduan">3</span> Alur Kerja Admin</h2>
+          <h3 style="margin:14px 0 8px">a. Verifikasi &amp; disposisi (tiket Baru)</h3>
+          <ol class="langkah-bilangan">
+            <li>Buka <b>Daftar Pengaduan</b>, filter status <b>Baru</b>. Tiket yang menunggu lebih dari 3 hari (SLA verifikasi SOP) bertanda <span class="badge-terlambat">verifikasi lewat 3 hr</span>.</li>
+            <li>Buka tiket, periksa kelengkapan kronologi dan bukti. Tingkat urgensi pilihan pelapor/staf tampil sebagai dasar antrean.</li>
+            <li>Di panel <b>Verifikasi &amp; Disposisi</b>: admin boleh menyesuaikan <b>urgensi</b> bila perlu, lalu pilih opsional <b>petugas</b> dari unit tujuan tiket; bila dikosongkan, tiket ditujukan ke seluruh petugas unit.</li>
+            <li>Klik <b>Verifikasi &amp; Disposisikan</b>. Status menjadi <b>Diverifikasi</b>, pelapor melihat notifikasi di lonceng portalnya, dan petugas yang dipilih menjadi penanggung jawab.</li>
+          </ol>
+          <h3 style="margin:14px 0 8px">b. Menolak tiket (hanya dari status Baru)</h3>
+          <ol class="langkah-bilangan">
+            <li>Klik <b>Tolak</b> pada panel verifikasi, isi <b>alasan penolakan minimal 10 karakter</b> — alasan ini tampil di tiket dan dikirim ke pelapor.</li>
+            <li>Tulis alasan yang memandu: sebutkan bagian yang kurang (waktu, identitas layanan, bukti) agar pelapor tahu cara memperbaikinya.</li>
+          </ol>
+          <h3 style="margin:14px 0 8px">c. Dashboard, laporan, master data, pengguna</h3>
+          <ul class="daftar-centang">
+            <li><i data-lucide="layout-dashboard"></i> <b>Dashboard</b> — 6 kartu statistik (total, menunggu verifikasi, diproses, selesai, rata-rata hari penyelesaian, lewat verifikasi/SLA 3 hari) dan 3 grafik (kategori, prioritas, status).</li>
+            <li><i data-lucide="file-bar-chart"></i> <b>Laporan Tindak Lanjut</b> — pilih rentang tanggal (bawaan 30 hari), lalu <b>Cetak</b> (tata letak khusus cetak) atau <b>Ekspor CSV</b> (pemisah titik-koma + BOM UTF-8, langsung rapi di Excel).</li>
+            <li><i data-lucide="database"></i> <b>Kelola Data Master</b> — kategori (menentukan unit disposisi) dan unit kerja. Kategori/unit yang sudah dipakai <b>tidak dapat dihapus</b> (sistem menolak dengan keterangan jumlah pemakaian) — ubah namanya bila perlu.</li>
+            <li><i data-lucide="user-plus"></i> <b>Pengguna</b> — satu-satunya jalur pembuatan akun petugas/admin. Petugas <b>wajib</b> memiliki unit kerja; akun yang sudah memegang tiket <b>dinonaktifkan</b>, bukan dihapus, agar riwayat tetap utuh. Anda tidak dapat menurunkan/menonaktifkan akun Anda sendiri.</li>
+          </ul>
+        </section>
+
+        <!-- ===== Alur petugas ===== -->
+        <section class="kartu panduan-blok" id="alur-petugas">
+          <h2><span class="no-panduan">4</span> Alur Kerja Petugas</h2>
+          <ol class="langkah-bilangan">
+            <li>Buka <b>Daftar Pengaduan</b> — hanya tiket yang didisposisikan ke unit Anda atau langsung kepada Anda yang tampil.</li>
+            <li>Mengubah status pada tiket disposisi-unit (tanpa petugas spesifik) otomatis menjadikan Anda penanggung jawab tiket.</li>
+            <li>Alur status ketat: <span class="badge badge-status-diverifikasi">Diverifikasi</span> &rarr; <b>Ubah ke Diproses</b> saat mulai menangani &rarr; <b>Ubah ke Selesai</b> setelah tuntas (waktu penyelesaian tercatat). Melompati tahap akan ditolak sistem.</li>
+            <li>Gunakan form di bagian <b>Percakapan &amp; Tindak Lanjut</b> untuk berkomunikasi dan mendokumentasikan (lihat bagian 3). Tiket <b>Ditolak</b> tidak dapat ditanggapi.</li>
+          </ol>
+          <div class="callout callout-perhatian"><i data-lucide="alert-triangle"></i>
+            <span>Dua petugas yang memproses tiket yang sama bersamaan: yang pertama mendahulukan, yang kedua menerima pemberitahuan konflik (status sudah berubah) — muat ulang tiket sebelum melanjutkan.</span>
+          </div>
+        </section>
+
+        <!-- ===== Balasan vs tindak lanjut + dokumentasi ===== -->
+        <section class="kartu panduan-blok" id="balasan-vs-tl">
+          <h2><span class="no-panduan">5</span> Balasan vs Catatan Tindak Lanjut, dan Dokumentasi</h2>
+          <div class="grid-tips">
+            <div class="kartu-mini"><i data-lucide="message-circle"></i><div><b>Balasan</b> — komunikasi dua arah dengan pelapor: menjawab pertanyaan, meminta informasi tambahan, mengumumkan hasil.</div></div>
+            <div class="kartu-mini"><i data-lucide="clipboard-list"></i><div><b>Catatan tindak lanjut</b> — dokumentasi proses penanganan (langkah yang dilakukan, koordinasi antar-unit, hasil). Keduanya tampil pada tiket; catatan tindak lanjut disorot sebagai laporan resmi penanganan.</div></div>
+          </div>
+          <p style="margin-top:12px"><b>Dokumentasi hasil proses WAJIB</b> disertakan pada setiap catatan tindak lanjut (minimal 1 berkas foto/video):</p>
+          <ul class="daftar-centang">
+            <li><i data-lucide="image"></i> Foto hasil proses: JPG atau PNG, maksimal <b>5 MB</b> per berkas.</li>
+            <li><i data-lucide="video"></i> Video proses: MP4 atau WebM, maksimal <b>25 MB</b>.</li>
+            <li><i data-lucide="paperclip"></i> Maksimal <b>3 berkas</b> per kiriman; isi berkas diverifikasi server (berkas yang namanya diubah tidak lolos).</li>
+            <li><i data-lucide="file-x-2"></i> Dokumen PDF <b>tidak dihitung sebagai dokumentasi</b> tindak lanjut (PDF hanya untuk bukti pada pencatatan kanal manual).</li>
+          </ul>
+          <p class="kecil teks-abu">Dokumentasi dapat dilihat dan diunduh pelapor dari tiketnya — fungsinya sebagai bukti bahwa pengaduan sungguh dikerjakan. <b>Tanpa dokumentasi, catatan tindak lanjut ditolak (422) dan tiket tidak dapat diubah ke status Selesai (409)</b> — tombol Selesai baru aktif setelah ada tindak lanjut berdokumentasi.</p>
+        </section>
+
+        <!-- ===== Etika ===== -->
+        <section class="kartu panduan-blok" id="etika">
+          <h2><span class="no-panduan">6</span> Etika Menjawab Pelapor</h2>
+          <div class="grid-tips">
+            <div class="kartu-mini"><i data-lucide="handshake"></i><div><b>Santun dan memihak penyelesaian.</b> Buka dengan salam/terima kasih; jauhkan nada defensif walau pelapor keras.</div></div>
+            <div class="kartu-mini"><i data-lucide="list-checks"></i><div><b>Sebutkan langkah konkret.</b> "Data telah kami tarik ulang dari sumber SP2020" — bukan sekadar "sedang diproses".</div></div>
+            <div class="kartu-mini"><i data-lucide="clock"></i><div><b>Jangan janjikan di luar SOP.</b> Batas resmi per tahap (hari kerja): verifikasi maks. 3, tindak lanjut maks. 5; tiket ditutup otomatis 3/5 hari kerja setelah tanggapan staf bila pelapor tidak membalas.</div></div>
+            <div class="kartu-mini"><i data-lucide="paperclip"></i><div><b>Lampirkan bukti tindak lanjut.</b> Foto/hasil proses mengurangi tanya-jawab ulang dan mempercepat penutupan tiket.</div></div>
+          </div>
+        </section>
+
+        <!-- ===== FAQ internal ===== -->
+        <section class="kartu panduan-blok" id="faq">
+          <h2><span class="no-panduan">7</span> FAQ Internal</h2>
+          <div class="faq">
+            <details>
+              <summary>Tiket unit saya tidak muncul di daftar?</summary>
+              <p>Daftar hanya menampilkan tiket yang <b>kategorinya ditujukan ke unit Anda</b> atau yang didisposisikan langsung ke Anda. Pastikan admin sudah memverifikasi tiket (status masih Baru = belum masuk unit) atau filter status/pencarian belum ter-reset.</p>
+            </details>
+            <details>
+              <summary>Gagal mengubah status dengan pesan konflik (409)?</summary>
+              <p>Status tiket baru saja berubah — oleh petugas lain atau admin. Alur status ketat: Diverifikasi &rarr; Diproses &rarr; Selesai; lompatan tahap ditolak. Muat ulang halaman, cek status terkini, lalu lanjutkan sesuai alur.</p>
+            </details>
+            <details>
+              <summary>Lupa kata sandi akun staf?</summary>
+              <p>Akun internal dibuat/melalui admin: minta admin mengatur ulang sandi lewat <b>Kelola Data Master &rarr; Pengguna</b> (isi kolom sandi saat mengubah akun), atau nonaktifkan-aktifkan ulang akun dengan sandi baru. Portal internal tidak menyediakan reset mandiri via email.</p>
+            </details>
+            <details>
+              <summary>Dokumentasi saya ditolak saat mengirim?</summary>
+              <p>Cek format (JPG/PNG/PDF/MP4/WebM), ukuran (5 MB; video 25 MB), jumlah (maks 3), dan keaslian berkas. Berkas hasil konversi yang isinya tidak sesuai format akan ditolak server.</p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/panduan.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPENA BPS — Kanal Pengaduan Masyarakat | BPS Kota Bandar Lampung</title>
+  <meta name="description" content="SIPENA BPS: kanal pengaduan masyarakat berbasis tiket untuk layanan BPS Kota Bandar Lampung (Unit PST).">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <section class="hero">
+    <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+    <h1>Suara Anda Menentukan Kualitas Layanan Statistik</h1>
+    <p>SIPENA BPS adalah kanal pengaduan resmi BPS Kota Bandar Lampung (Unit Pelayanan Statistik Terpadu). Setiap pengaduan Anda dicatat sebagai tiket dan dipantau sampai tuntas.</p>
+    <div id="tombol-hero" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="buat-pengaduan.html" class="tombol tombol-aksen" style="background:#fff;color:var(--primer)" id="cta-buat"><i data-lucide="megaphone"></i> Buat Pengaduan</a>
+      <a href="login.html" class="tombol" style="background:rgba(255,255,255,0.14);color:#fff" id="cta-masuk"><i data-lucide="log-in"></i> Masuk Pelapor</a>
+    </div>
+  </section>
+
+  <div class="langkah-wrap">
+    <div class="langkah-kartu">
+      <div class="no-langkah">1</div>
+      <h3>Buat Pengaduan</h3>
+      <p>Pilih kategori, ceritakan kronologi, dan lampirkan bukti bila ada.</p>
+    </div>
+    <div class="langkah-kartu">
+      <div class="no-langkah">2</div>
+      <h3>Verifikasi Admin</h3>
+      <p>Admin memverifikasi dan mendisposisikan ke unit kerja terkait; urgensi menentukan antrean dan dapat disesuaikan admin.</p>
+    </div>
+    <div class="langkah-kartu">
+      <div class="no-langkah">3</div>
+      <h3>Diproses Unit</h3>
+      <p>Petugas unit tujuan menindaklanjuti dan berkomunikasi lewat tiket.</p>
+    </div>
+    <div class="langkah-kartu">
+      <div class="no-langkah">4</div>
+      <h3>Selesai &amp; Pantau</h3>
+      <p>Anda menerima notifikasi di lonceng portal pada setiap tanggapan dan perubahan status tiket.</p>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:0 20px 40px;color:var(--teks-2);font-size:13px">
+    Badan Pusat Statistik Kota Bandar Lampung — Jl. Sutan Syahrir No. 30, Pahoman, Bandar Lampung<br>
+    Sistem Pengaduan Masyarakat (Unit PST) &middot; SIPENA BPS
+  </footer>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/beranda.js" defer></script>
+</body>
+</html>

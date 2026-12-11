@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaduan Terkirim | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten-kecil">
+    <div class="kartu" style="text-align:center">
+      <div class="ikon-sukses" style="width:64px;height:64px;border-radius:50%;background:#DCFCE7;color:#15803D;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+        <i data-lucide="check-check" style="width:32px;height:32px"></i>
+      </div>
+      <h1 style="font-size:22px">Pengaduan Berhasil Dikirim</h1>
+      <p class="teks-abu" style="margin-top:8px">Simpan nomor tiket berikut untuk memantau perkembangan pengaduan Anda. Notifikasi juga muncul di lonceng portal Anda.</p>
+
+      <div class="no-tiket-besar" id="no-tiket">BPS-......</div>
+
+      <button class="tombol tombol-sekunder" id="tombol-salin" type="button"><i data-lucide="copy"></i> Salin Nomor Tiket</button>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+        <a href="tiket-saya.html" class="tombol tombol-primer"><i data-lucide="ticket"></i> Tiket Saya</a>
+        <a href="buat-pengaduan.html" class="tombol tombol-sekunder"><i data-lucide="plus"></i> Buat Pengaduan Lagi</a>
+      </div>
+    </div>
+
+    <div class="kartu" style="margin-top:16px">
+      <h3 style="margin-bottom:8px">Apa yang terjadi selanjutnya?</h3>
+      <p class="kecil teks-abu">Admin memverifikasi pengaduan Anda dalam maksimal 3 hari kerja dan mendisposisikan ke unit kerja terkait — urgensi menentukan antrean dan dapat disesuaikan admin. Unit berwenang membalas maksimal 5 hari kerja sejak diteruskan. Tiket ditutup otomatis bila tidak ada balasan Anda dalam 3 hari kerja (setelah catatan tindak lanjut) atau 5 hari kerja (setelah balasan petugas). Anda dapat menambahkan balasan kapan saja selama tiket belum selesai.</p>
+    </div>
+  </main>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/sukses.js" defer></script>
+</body>
+</html>

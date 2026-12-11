@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tambah Pengaduan | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Tambah Pengaduan</h1>
+      </header>
+
+      <main class="isi-staf">
+        <div class="catatan-tl" style="margin-bottom:16px">
+          <i data-lucide="info"></i>
+          <span>Gunakan formulir ini untuk <b>mencatat pengaduan yang masuk lewat kanal di luar portal</b> &mdash; tatap muka di loket, WhatsApp, email, atau surat &mdash; agar seluruh laporan terhimpun dalam satu sistem dan <b>rekapitulasi laporan menjadi menyeluruh</b>. Tiket yang dicatat masuk ke alur verifikasi seperti pengaduan portal.</span>
+        </div>
+
+        <form id="form-pengaduan-manual" novalidate>
+          <div class="kartu">
+            <h3 style="margin-bottom:14px"><i data-lucide="phone-forwarded" style="vertical-align:-4px"></i> Kanal &amp; Data Pelapor</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-grup">
+                <label for="kanal" class="wajib">Kanal Masuk</label>
+                <select id="kanal" name="kanal" class="input">
+                  <option value="">-- Pilih kanal --</option>
+                  <option value="Tatap Muka">Tatap Muka</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Email">Email</option>
+                  <option value="Surat">Surat</option>
+                </select>
+                <div class="bantuan-form">Empat kanal luar resmi: tatap muka, WhatsApp, email, dan surat.</div>
+                <div class="pesan-error" id="error-kanal"></div>
+              </div>
+              <div class="form-grup">
+                <label for="tanggal_masuk" class="wajib">Tanggal Masuk Pengaduan</label>
+                <input type="date" id="tanggal_masuk" name="tanggal_masuk" class="input">
+                <div class="bantuan-form">Tanggal pelapor menghubungi (boleh mundur); SLA dihitung dari tanggal ini.</div>
+                <div class="pesan-error" id="error-tanggal_masuk"></div>
+              </div>
+              <div class="form-grup">
+                <label for="nama_pelapor" class="wajib">Nama Pelapor</label>
+                <input type="text" id="nama_pelapor" name="nama_pelapor" class="input" maxlength="100" placeholder="Nama lengkap sesuai penuturan">
+                <div class="pesan-error" id="error-nama_pelapor"></div>
+              </div>
+              <div class="form-grup">
+                <label for="no_hp_pelapor">No. HP / WhatsApp (opsional)</label>
+                <input type="tel" id="no_hp_pelapor" name="no_hp_pelapor" class="input" placeholder="08xxxxxxxxxx">
+                <div class="pesan-error" id="error-no_hp_pelapor"></div>
+              </div>
+              <div class="form-grup">
+                <label for="email_pelapor">Email (opsional)</label>
+                <input type="email" id="email_pelapor" name="email_pelapor" class="input" placeholder="nama@email.com">
+                <div class="pesan-error" id="error-email_pelapor"></div>
+              </div>
+              <div class="form-grup">
+                <label for="instansi_pelapor">Instansi / Lembaga (opsional)</label>
+                <input type="text" id="instansi_pelapor" name="instansi_pelapor" class="input" maxlength="100" placeholder="misal: Dinas Pendidikan Kota">
+                <div class="pesan-error" id="error-instansi_pelapor"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <h3 style="margin-bottom:14px"><i data-lucide="clipboard-list" style="vertical-align:-4px"></i> Detail Pengaduan</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <div class="form-grup">
+                <label for="id_kategori" class="wajib">Kategori Pengaduan</label>
+                <select id="id_kategori" name="id_kategori" class="input">
+                  <option value="">Memuat kategori...</option>
+                </select>
+                <div class="bantuan-form">Kategori menentukan unit kerja penanggung jawab.</div>
+                <div class="pesan-error" id="error-id_kategori"></div>
+              </div>
+              <div class="form-grup">
+                <label for="prioritas" class="wajib">Tingkat Urgensi</label>
+                <select id="prioritas" name="prioritas" class="input">
+                  <option value="Normal" selected>Normal &mdash; ditangani sesuai antrean</option>
+                  <option value="High">High &mdash; didahulukan dari Normal</option>
+                  <option value="Urgent">Urgent &mdash; sangat mendesak, paling didahulukan</option>
+                </select>
+                <div class="bantuan-form">Urgensi dipilih staf <b>atas nama pelapor</b> dan dapat disesuaikan admin saat verifikasi. Batas waktu tahap dihitung hari kerja (3/5).</div>
+                <div class="pesan-error" id="error-prioritas"></div>
+              </div>
+            </div>
+            <div class="form-grup">
+              <label for="kronologi" class="wajib">Kronologi / Uraian Pengaduan</label>
+              <textarea id="kronologi" name="kronologi" class="input" rows="6" maxlength="5000"
+                placeholder="Rangkum penuturan pelapor selengkap mungkin: apa yang terjadi, kapan, dan layanan/data mana yang bermasalah... (minimal 20 karakter)"></textarea>
+              <div class="bantuan-form"><span id="hitung-kronologi">0</span>/5000 karakter (minimal 20).</div>
+              <div class="pesan-error" id="error-kronologi"></div>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <h3 style="margin-bottom:4px">Lampiran Bukti <span class="kecil teks-abu" style="font-weight:400">(opsional — sangat disarankan)</span></h3>
+            <p class="kecil teks-abu" style="margin-bottom:12px">Tangkapan layar percakapan WA, pindaian surat/email, foto loket, dsb. JPG/PNG/PDF maks 5 MB; MP4/WebM maks 25 MB; maksimal 3 berkas. Catatan: <b>pengaduan lewat portal pelapor wajib melampirkan bukti</b>; pada pencatatan manual lampiran boleh menyusul lewat tanggapan.</p>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Unggah berkas bukti">
+              <i data-lucide="upload-cloud"></i>
+              <div><b>Klik</b> atau <b>tarik-lepas</b> berkas ke sini</div>
+              <div class="kecil">Format: JPG, PNG, PDF, MP4, WebM</div>
+            </div>
+            <input type="file" id="input-berkas" multiple accept=".jpg,.jpeg,.png,.pdf,.mp4,.webm" hidden>
+            <div class="daftar-berkas" id="daftar-berkas"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px">
+            <button type="submit" class="tombol tombol-primer" id="tombol-kirim"><i data-lucide="save"></i> Simpan Pengaduan</button>
+            <a href="pengaduan.html" class="tombol tombol-sekunder">Batal</a>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/pengaduan-baru.js" defer></script>
+</body>
+</html>

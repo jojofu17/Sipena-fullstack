@@ -1,0 +1,310 @@
+/* ============================================================
+   SIPENA BPS — Stylesheet Petugas/Admin (sidebar + dashboard)
+   Dimuat SETELAH style.css; termasuk CSS cetak untuk laporan.
+   Permukaan datar + border 1px; angka KPI 28px; label 12px
+   kapital; satu level bayangan hanya saat sidebar off-canvas.
+   PORTAL INTERNAL diberi identitas visual sendiri: sidebar dan
+   aksen memakai biru laut gelap #0A2138 + label "Internal" agar
+   staf tidak salah masuk portal.
+   ============================================================ */
+
+/* Label "Internal" pada merek sidebar & branding login */
+.label-internal {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  background: #F59E0B; color: #0A2138;
+  border-radius: 3px; font-size: 11px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle;
+}
+
+.tata-staf { display: flex; min-height: 100vh; }
+
+/* ---------- Sidebar kiri 240px (biru laut gelap khas internal) ---------- */
+.sidebar {
+  width: 240px; flex-shrink: 0; background: #0A2138; color: #E5EAF0;
+  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.sidebar .merek { color: #fff; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.10); font-size: 16px; }
+.sidebar .merek .logo { background: none; padding: 0; width: 32px; height: 24px; }
+.menu-sisi { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.menu-sisi a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius-kecil);
+  border-left: 2px solid transparent;
+  color: #AEBDCD; font-weight: 600; font-size: 14px; text-decoration: none !important;
+  transition: background-color var(--transisi), color var(--transisi), border-color var(--transisi);
+}
+.menu-sisi a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.menu-sisi a.aktif { background: rgba(255,255,255,0.08); border-left-color: #F59E0B; color: #fff; }
+.menu-sisi .grup-menu {
+  font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #7E93AA; padding: 16px 12px 4px; font-weight: 600;
+}
+.sidebar .merek .label-internal { margin-left: 4px; }
+
+/* Branding halaman login internal (biru laut gelap) */
+.auth-branding-internal { background: #0A2138; }
+.kaki-sisi { padding: 12px; border-top: 1px solid rgba(255,255,255,0.10); }
+.kaki-sisi .baris-pengguna { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kaki-sisi .avatar {
+  width: 32px; height: 32px; border-radius: var(--radius-kecil); background: rgba(255,255,255,0.12);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;
+}
+.kaki-sisi .nama-pengguna { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.2; }
+.kaki-sisi .peran-pengguna { font-size: 12px; color: #93A7BC; }
+
+/* ---------- Header atas ---------- */
+.konten-staf { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.header-staf {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--kartu); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; padding: 0 24px; height: 60px;
+}
+.header-staf h1 { font-size: 20px; }
+.tombol-menu-sisi {
+  display: none; border: 1px solid var(--border-tebal); background: var(--kartu);
+  border-radius: var(--radius-kecil); padding: 8px; cursor: pointer;
+}
+.isi-staf { flex: 1; padding: 24px; max-width: 1200px; width: 100%; }
+
+/* ---------- Kartu statistik: strip tunggal dengan pembatas internal ---------- */
+.grid-statistik {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  background: var(--kartu); border: 1px solid var(--border); border-radius: var(--radius);
+  margin-bottom: 24px; overflow: hidden;
+}
+.kartu-statistik {
+  background: none; border: none; border-left: 1px solid var(--border); border-radius: 0;
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.kartu-statistik:first-child { border-left: none; }
+.kartu-statistik .ikon-stat {
+  width: auto; height: auto; border-radius: 0; background: none;
+  color: var(--teks-2); display: flex; align-items: center; justify-content: center;
+}
+.kartu-statistik .ikon-stat i { width: 20px; height: 20px; }
+.kartu-statistik .angka-stat { font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.kartu-statistik .label-stat { font-size: 12px; color: var(--teks-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ---------- Grafik ---------- */
+.grid-grafik { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kotak-grafik { background: var(--kartu); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.kotak-grafik h3 { margin-bottom: 16px; }
+.wadah-grafik { position: relative; height: 260px; }
+
+/* ---------- Chip kanal masuk (portal / WA / telepon / dll.) ---------- */
+.chip-kanal {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #EEF4FB; color: var(--primer);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.chip-kanal i, .chip-kanal svg { width: 13px; height: 13px; }
+
+/* ---------- Filter bar: bukan kartu — cukup garis bawah ---------- */
+.bar-filter {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 16px; margin-bottom: 16px;
+}
+.bar-filter .form-grup { margin: 0; min-width: 140px; flex: 1; }
+.bar-filter .form-grup label { font-size: 12px; }
+.bar-filter .input { min-height: 40px; }
+
+/* ---------- Tab master ---------- */
+.tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border-tebal); margin-bottom: 16px; }
+.tab-bar button {
+  border: none; background: none; padding: 8px 16px; cursor: pointer;
+  font: 600 14px 'Plus Jakarta Sans', sans-serif; color: var(--teks-2);
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color var(--transisi), border-color var(--transisi);
+}
+.tab-bar button:hover { color: var(--teks); }
+.tab-bar button.aktif { color: var(--primer); border-bottom-color: var(--primer); }
+
+/* ---------- Badge keterlambatan (warna status) ---------- */
+.badge-terlambat {
+  display: inline-flex; align-items: center; gap: 4px; background: #FBE9E7; color: #912018;
+  border-radius: var(--radius-kecil); padding: 2px 8px; font-size: 12px; font-weight: 600; line-height: 20px;
+}
+.badge-menunggu {
+  display: inline-flex; align-items: center; gap: 4px; background: #EDEFF2; color: #40474F;
+  border-radius: var(--radius-kecil); padding: 2px 8px; font-size: 12px; font-weight: 600; line-height: 20px;
+}
+
+/* ---------- Panel aksi ---------- */
+.panel-aksi { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 20px; }
+.panel-aksi h3 { margin-bottom: 12px; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 1024px) {
+  .grid-grafik { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 200;
+    transform: translateX(-100%); transition: transform 200ms ease-out; box-shadow: var(--bayangan-besar);
+  }
+  .sidebar.tampil { transform: none; }
+  .tombol-menu-sisi { display: inline-flex; }
+  .isi-staf { padding: 16px; }
+  .header-staf { padding: 0 16px; }
+}
+
+/* ---------- Pemilih periode laporan ---------- */
+.bar-periode { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.label-periode { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--teks-2); white-space: nowrap; }
+.label-periode i { width: 15px; height: 15px; }
+.chips-periode { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-periode {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  border: 1px solid var(--border-tebal); border-radius: 999px; background: var(--kartu);
+  font: 600 12px 'Plus Jakarta Sans', sans-serif; color: var(--teks-2); cursor: pointer;
+  transition: color var(--transisi), background var(--transisi), border-color var(--transisi);
+}
+.chip-periode i { width: 14px; height: 14px; }
+.chip-periode:hover { border-color: var(--primer); color: var(--primer); background: var(--primer-muda); }
+.chip-periode.aktif { background: var(--primer); border-color: var(--primer); color: #fff; }
+.bar-rentang { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.bar-rentang .form-grup { margin: 0; min-width: 150px; flex: 0 1 190px; }
+.bar-rentang .form-grup label { font-size: 12px; }
+.bar-rentang .input { min-height: 40px; }
+.pengatur-periode { font-size: 12px; color: var(--teks-2); padding-bottom: 9px; }
+.bar-aksi-laporan {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 4px;
+}
+.periode-aktif {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--teks);
+  background: var(--primer-muda); border: 1px solid rgba(11, 95, 165, 0.25);
+  border-radius: var(--radius-kecil); padding: 8px 14px;
+}
+.periode-aktif i { width: 16px; height: 16px; color: var(--primer); }
+.periode-aktif b { font-weight: 700; }
+
+/* ---------- Panggul pratinjau cetak ---------- */
+.panggul-cetak {
+  position: fixed; inset: 0; z-index: 90; background: rgba(9, 20, 33, 0.66);
+  overflow: auto; display: none;
+}
+.panggul-cetak:not([hidden]) { display: block; }
+.alat-pratinjau {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 18px;
+  background: rgba(10, 22, 36, 0.94); color: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.alat-pratinjau i { width: 18px; height: 18px; }
+.tombol-tutup-pratinjau {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; margin-left: 4px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.12);
+  color: #fff; cursor: pointer;
+}
+.tombol-tutup-pratinjau:hover { background: rgba(255, 255, 255, 0.24); }
+.tombol-tutup-pratinjau:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.kertas-cetak {
+  width: 210mm; margin: 24px auto 48px; background: #fff;
+  box-shadow: 0 10px 44px rgba(0, 0, 0, 0.45); padding: 14mm 13mm;
+}
+@media (max-width: 780px) { .kertas-cetak { width: 100%; padding: 14px; margin: 12px 0 24px; } }
+
+/* ---------- Dokumen cetak (kertas resmi, font Times) ---------- */
+.doc-cetak { font-family: 'Times New Roman', Times, serif; color: #111; font-size: 11pt; line-height: 1.45; }
+.kop-cetak { display: flex; align-items: center; gap: 14px; }
+.logo-kop { width: 62px; height: 62px; object-fit: contain; flex: 0 0 auto; }
+.kop-teks { flex: 1; text-align: center; }
+.kop-nama { font-size: 15pt; font-weight: 700; letter-spacing: 0.02em; }
+.kop-unit { font-size: 13.5pt; font-weight: 700; letter-spacing: 0.06em; }
+.kop-alamat { font-size: 9.5pt; line-height: 1.35; color: #222; }
+.garis-kop { border-top: 3px solid #111; border-bottom: 1px solid #111; height: 3px; margin: 8px 0 16px; }
+.judul-doc { text-align: center; margin-bottom: 12px; }
+.judul-doc h2 { font-size: 13.5pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 3px; }
+.periode-doc { font-size: 11pt; font-weight: 700; }
+.meta-doc { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 4px; }
+.meta-doc td { padding: 1.5px 0; vertical-align: top; }
+.meta-doc td:first-child { width: 150px; color: #333; }
+.bagian { font-weight: 700; font-size: 11.5pt; margin: 16px 0 7px; text-transform: uppercase; letter-spacing: 0.02em; page-break-after: avoid; }
+.tabel-doc { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.tabel-doc th, .tabel-doc td { border: 1px solid #4a4a4a; padding: 4px 8px; text-align: left; vertical-align: top; }
+.tabel-doc th { background: #e8eef4; font-weight: 700; }
+.tabel-doc .num { text-align: center; }
+.tabel-doc tfoot td { font-weight: 700; background: #f3f6f9; }
+.ringkasan-doc { margin-bottom: 6px; }
+.ringkasan-doc td { text-align: center; width: 25%; }
+.ringkasan-doc .baris-label td { font-weight: 700; background: #f3f6f9; font-size: 10pt; }
+.ringkasan-doc .baris-angka td { font-size: 13pt; font-weight: 700; padding: 6px 8px; }
+.tabel-detail { font-size: 9pt; }
+.tabel-detail th, .tabel-detail td { padding: 3.5px 6px; }
+.tabel-detail .sub-baris { display: block; font-size: 8pt; color: #444; }
+.catatan-doc { font-size: 9.5pt; color: #222; margin-top: 16px; text-align: justify; }
+.ttd-cetak { display: flex; justify-content: space-between; gap: 24px; margin-top: 30px; page-break-inside: avoid; }
+.ttd-cetak .kolom { width: 46%; text-align: center; font-size: 10.5pt; }
+.ttd-cetak .ttd-jabatan { line-height: 1.3; }
+.ttd-cetak .ttd-ruang { height: 58px; }
+.ttd-cetak .ttd-nip { color: #333; }
+.akhir-doc { text-align: center; font-size: 9.5pt; color: #555; margin-top: 16px; letter-spacing: 0.08em; }
+
+/* ---------- Notifikasi masuk (running text + lonceng) ---------- */
+.notif-strip {
+  display: flex; align-items: center; gap: 10px;
+  background: #FFF7E6; border: 1px solid #F5D9A8; border-radius: 10px;
+  padding: 8px 12px; margin-bottom: 16px;
+}
+.notif-bell {
+  position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid #F5D9A8;
+  background: #fff; color: #B45309; cursor: pointer;
+}
+.notif-bell:hover { background: #FFEFD0; }
+.notif-bell i { width: 18px; height: 18px; }
+.notif-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 9px; background: #DC2626; color: #fff; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.notif-marquee { overflow: hidden; flex: 1; min-width: 0; }
+.notif-track { display: inline-flex; gap: 40px; white-space: nowrap; animation: notif-geser 40s linear infinite; }
+.notif-track:hover { animation-play-state: paused; }
+.notif-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #7C4A03; cursor: pointer; }
+.notif-item:hover { text-decoration: underline; }
+.notif-item i { width: 14px; height: 14px; }
+.notif-list { display: grid; gap: 8px; max-height: 340px; overflow: auto; }
+.notif-list .notif-baris {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer; text-align: left; background: #fff;
+}
+.notif-list .notif-baris:hover { background: #F8FAFC; }
+.notif-list .notif-baris b { font-size: 12px; }
+@keyframes notif-geser { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Lonceng notifikasi di footer sidebar (polling 15 detik) */
+.lonceng-sisi {
+  position: relative; display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 9px 10px; margin-bottom: 10px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08);
+  color: #E5EAF0; font: inherit; font-size: 13px; cursor: pointer;
+}
+.lonceng-sisi:hover { background: rgba(255,255,255,0.14); }
+.lonceng-sisi i { width: 16px; height: 16px; }
+.lonceng-jumlah {
+  position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 9px; background: #DC2626; color: #fff; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Cetak (Laporan Tindak Lanjut) ----------
+   Hanya dokumen laporan (#panggul-cetak .kertas-cetak) yang dicetak;
+   seluruh cangkang aplikasi disembunyikan agar hasil kertas bersih. */
+@media print {
+  body { background: #fff; margin: 0 !important; }
+  .tata-staf, .wadah-toast, .latar-modal, .alat-pratinjau, .lencana-demo { display: none !important; }
+  @page { size: A4; margin: 12mm 12mm; }
+  .panggul-cetak {
+    display: block !important; position: static !important;
+    background: none !important; overflow: visible !important;
+  }
+  .kertas-cetak { width: auto !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  .doc-cetak { font-size: 11pt; }
+  .tabel-doc thead { display: table-header-group; }
+  .tabel-doc tr { page-break-inside: avoid; }
+}

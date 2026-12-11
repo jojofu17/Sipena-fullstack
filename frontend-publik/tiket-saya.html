@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiket Saya | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Tiket Saya</h1>
+        <p>Seluruh pengaduan yang pernah Anda buat beserta status terkininya.</p>
+      </div>
+      <a href="buat-pengaduan.html" class="tombol tombol-primer"><i data-lucide="plus"></i> Buat Pengaduan</a>
+    </div>
+
+    <div class="bar-filter">
+      <div class="form-grup" style="flex:2">
+        <label for="cari-no">Cari Berdasarkan Nomor Tiket</label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="cari-no" class="input" placeholder="Contoh: BPS-20261120-A7K4" style="text-transform:uppercase">
+          <button type="button" class="tombol tombol-primer" id="tombol-cari"><i data-lucide="search"></i> Cari</button>
+        </div>
+      </div>
+      <div class="form-grup">
+        <label for="filter-status">Status</label>
+        <select id="filter-status" class="input">
+          <option value="">Semua Status</option>
+          <option value="Baru">Baru</option>
+          <option value="Diverifikasi">Diverifikasi</option>
+          <option value="Diproses">Diproses</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Ditolak">Ditolak</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="isi-tabel"></div>
+    <div class="paginasi" id="paginasi"></div>
+  </main>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/tiket-saya.js" defer></script>
+</body>
+</html>

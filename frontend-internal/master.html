@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kelola Data Master | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Kelola Data Master</h1>
+      </header>
+
+      <main class="isi-staf">
+        <div class="tab-bar" role="tablist">
+          <button class="aktif" data-tab="kategori" role="tab">Kategori</button>
+          <button data-tab="unit" role="tab">Unit Kerja</button>
+          <button data-tab="pengguna" role="tab">Pengguna (Petugas/Admin)</button>
+          <button data-tab="pelapor" role="tab">Pelapor &amp; Biodata</button>
+          <button data-tab="pengaturan" role="tab">Pengaturan</button>
+        </div>
+
+        <div id="panel-tab"></div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/master.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Laporan Tindak Lanjut | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Laporan Tindak Lanjut</h1>
+      </header>
+
+      <main class="isi-staf">
+        <!-- Pemilih periode: pratinjau cepat + rentang kustom -->
+        <div class="bar-filter no-cetak" style="display:block">
+          <div class="bar-periode">
+            <span class="label-periode"><i data-lucide="calendar-range"></i> Periode Cepat:</span>
+            <div class="chips-periode" id="chips-periode"></div>
+          </div>
+          <div class="bar-rentang">
+            <div class="form-grup">
+              <label for="f-dari">Dari Tanggal</label>
+              <input type="date" id="f-dari" class="input">
+            </div>
+            <div class="form-grup">
+              <label for="f-sampai">Sampai Tanggal</label>
+              <input type="date" id="f-sampai" class="input">
+            </div>
+            <button type="button" class="tombol tombol-primer" id="tombol-tampil"><i data-lucide="search"></i> Tampilkan</button>
+            <span class="pengatur-periode" id="pengatur-periode"></span>
+          </div>
+          <div class="bar-aksi-laporan">
+            <div class="periode-aktif" id="periode-aktif">
+              <i data-lucide="calendar-check-2"></i>
+              <span>Periode aktif: <b id="teks-periode-aktif">memuat…</b></span>
+            </div>
+            <span style="flex:1"></span>
+            <button type="button" class="tombol tombol-sekunder" id="tombol-pratinjau"><i data-lucide="file-search"></i> Pratinjau Cetak</button>
+            <button type="button" class="tombol tombol-aksen" id="tombol-cetak"><i data-lucide="printer"></i> Cetak</button>
+            <button type="button" class="tombol tombol-sekunder" id="tombol-csv"><i data-lucide="file-spreadsheet"></i> Ekspor CSV</button>
+          </div>
+        </div>
+
+        <div class="grid-statistik" id="ringkasan"></div>
+
+        <div class="kartu" style="margin-bottom:24px">
+          <div class="kartu-judul">
+            <h3>Rekapitulasi per Kanal Masuk</h3>
+            <span class="kecil teks-abu">Portal daring + pencatatan manual petugas (tatap muka, WA, email, surat, telepon, dll.)</span>
+          </div>
+          <div id="isi-kanal"></div>
+        </div>
+
+        <div class="kartu">
+          <div class="kartu-judul">
+            <h3>Daftar Pengaduan Periode Terpilih</h3>
+            <span class="kecil teks-abu" id="label-periode"></span>
+          </div>
+          <div id="isi-tabel"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Panggul pratinjau cetak: dokumen A4 yang sama persis dengan hasil cetak -->
+  <div class="panggul-cetak" id="panggul-cetak" hidden>
+    <div class="alat-pratinjau">
+      <i data-lucide="printer"></i>
+      <b>Pratinjau Cetak</b>
+      <span class="kecil" style="opacity:.8">A4 — identik dengan hasil kertas</span>
+      <span style="flex:1"></span>
+      <button type="button" class="tombol tombol-kecil tombol-primer" id="cetak-dari-pratinjau"><i data-lucide="printer"></i> Cetak Sekarang</button>
+      <button type="button" class="tombol-tutup-pratinjau" id="tutup-pratinjau" title="Tutup pratinjau (Esc)" aria-label="Tutup pratinjau cetak"><i data-lucide="x"></i></button>
+    </div>
+    <div class="kertas-cetak">
+      <div class="doc-cetak" id="area-cetak"></div>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/laporan.js" defer></script>
+</body>
+</html>

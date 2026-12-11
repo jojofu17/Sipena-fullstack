@@ -1,0 +1,4 @@
+# Portal publik SIPENA BPS: halaman masyarakat boleh diindeks.
+User-agent: *
+Allow: /
+Disallow: /api/

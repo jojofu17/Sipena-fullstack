@@ -1,0 +1,4 @@
+# Portal internal SIPENA BPS TIDAK untuk mesin pencari.
+# Halaman kerja staf/admin tidak boleh muncul di hasil pencarian.
+User-agent: *
+Disallow: /

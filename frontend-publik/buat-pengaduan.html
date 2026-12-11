@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Pengaduan | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Buat Pengaduan</h1>
+        <p>Sampaikan kendala Anda terkait layanan statistik BPS Kota Bandar Lampung.</p>
+      </div>
+    </div>
+
+    <form id="form-pengaduan" novalidate>
+      <div class="kartu">
+        <div class="form-grup">
+          <label for="id_kategori" class="wajib">Kategori Pengaduan</label>
+          <select id="id_kategori" name="id_kategori" class="input" required>
+            <option value="">Memuat kategori...</option>
+          </select>
+          <div class="bantuan-form">Empat kategori: <b>Pengaduan</b>, <b>Aspirasi</b>, <b>Permintaan Informasi</b>, dan <b>Whistleblowing System (WBS)</b>. Memilih <b>WBS</b> akan menampilkan tautan <a href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener" class="bantuan-tautan">WBS pusat BPS</a> — buka tautannya, kirim laporan di sana, lalu centang konfirmasi dan kirim agar tercatat sebagai rekap internal.</div>
+          <div class="pesan-error" id="error-id_kategori"></div>
+        </div>
+
+        <div class="form-grup" id="grup-prioritas">
+          <label for="prioritas" class="wajib">Tingkat Urgensi</label>
+          <select id="prioritas" name="prioritas" class="input" required>
+            <option value="Normal" selected>Normal — ditangani sesuai antrean</option>
+            <option value="High">High — didahulukan dari Normal</option>
+            <option value="Urgent">Urgent — sangat mendesak, paling didahulukan</option>
+          </select>
+          <div class="bantuan-form">Urgensi menentukan urutan antrean dan dapat disesuaikan admin saat verifikasi. Batas waktu dihitung <b>hari kerja (Senin–Jumat)</b>: verifikasi maks. 3 hari, tindak lanjut maks. 5 hari. Tiket ditutup otomatis bila pelapor tidak membalas dalam 3 hari kerja (setelah catatan tindak lanjut) atau 5 hari kerja (setelah balasan petugas). <a href="panduan.html#status" class="bantuan-tautan"><i data-lucide="help-circle"></i> Lihat alur SOP</a></div>
+          <div class="pesan-error" id="error-prioritas"></div>
+        </div>
+
+        <div class="form-grup" id="grup-kronologi">
+          <label for="kronologi" class="wajib">Kronologi / Uraian Pengaduan</label>
+          <textarea id="kronologi" name="kronologi" class="input" rows="6" minlength="20" maxlength="5000"
+            placeholder="Jelaskan kronologi selengkap mungkin: apa yang terjadi, kapan, dan layanan/data mana yang bermasalah... (minimal 20 karakter)"></textarea>
+          <div class="bantuan-form"><span id="hitung-kronologi">0</span>/5000 karakter (minimal 20). <a href="panduan.html#tips" class="bantuan-tautan"><i data-lucide="help-circle"></i> Tips menulis kronologi</a></div>
+          <div class="pesan-error" id="error-kronologi"></div>
+        </div>
+      </div>
+
+      <div class="kartu" id="panel-wbs" style="display:none">
+        <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><i data-lucide="shield-check" style="color:var(--primer)"></i> Whistleblowing System (WBS)</h3>
+        <p class="kecil teks-abu" style="margin-bottom:12px">Kategori ini adalah kanal tautan: laporan dugaan penyimpangan dikirim melalui <b>WBS pusat BPS</b>, di luar SIPENA. Buka tautan resmi, kirim laporan Anda di sana, lalu centang konfirmasi di bawah.</p>
+        <a class="tombol tombol-primer" href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener" style="margin-bottom:14px"><i data-lucide="external-link"></i> Buka WBS Pusat</a>
+        <div class="form-grup">
+          <label style="display:flex;gap:8px;align-items:flex-start">
+            <input type="checkbox" id="wbs_dibuka" name="wbs_dibuka">
+            <span>Saya sudah membuka tautan WBS pusat dan mengirim laporan di sana.</span>
+          </label>
+          <div class="pesan-error" id="error-wbs_dibuka"></div>
+        </div>
+        <div class="form-grup">
+          <label for="catatan_wbs">Catatan Tambahan <span class="kecil teks-abu">(opsional)</span></label>
+          <textarea id="catatan_wbs" class="input" rows="3" maxlength="1000" placeholder="Mis. tanggal laporan dibuat di WBS pusat..."></textarea>
+        </div>
+      </div>
+
+      <div class="kartu" id="kartu-lampiran">
+        <h3 style="margin-bottom:4px">Lampiran Bukti <span class="kecil" style="color:#b42318;font-weight:600">(wajib untuk Pengaduan)</span></h3>
+        <p class="kecil teks-abu" style="margin-bottom:12px">Sertakan bukti pendukung laporan Anda — tangkapan layar, foto, atau dokumen (mis. surat pengantar). JPG/PNG/PDF, maks 5 MB per berkas, maksimal 3 berkas. Terlampir: <b id="hitung-berkas">0</b>/3 berkas.</p>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Unggah berkas bukti">
+          <i data-lucide="upload-cloud"></i>
+          <div><b>Klik</b> atau <b>tarik-lepas</b> berkas bukti ke sini</div>
+          <div class="kecil">Format yang diizinkan: JPG, PNG, PDF &middot; <a href="panduan.html#buat-pengaduan" class="bantuan-tautan"><i data-lucide="help-circle"></i> bantuan</a></div>
+        </div>
+        <input type="file" id="input-berkas" multiple accept=".jpg,.jpeg,.png,.pdf" hidden>
+        <div class="daftar-berkas" id="daftar-berkas"></div>
+        <div class="pesan-error" id="error-files"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button type="submit" class="tombol tombol-primer" id="tombol-kirim"><i data-lucide="send"></i> Kirim Pengaduan</button>
+        <a href="tiket-saya.html" class="tombol tombol-sekunder">Batal</a>
+      </div>
+    </form>
+  </main>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/buat-pengaduan.js" defer></script>
+</body>
+</html>

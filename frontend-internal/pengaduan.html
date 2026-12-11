@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Daftar Pengaduan | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Daftar Pengaduan</h1>
+        <a class="tombol tombol-primer tombol-kecil" href="pengaduan-baru.html" style="margin-left:auto"><i data-lucide="ticket-plus"></i> Tambah Pengaduan</a>
+      </header>
+
+      <main class="isi-staf">
+        <div class="bar-filter">
+          <div class="form-grup">
+            <label for="f-cari">Cari (no. tiket / uraian)</label>
+            <input type="text" id="f-cari" class="input" placeholder="BPS-... atau kata kunci">
+          </div>
+          <div class="form-grup">
+            <label for="f-status">Status</label>
+            <select id="f-status" class="input">
+              <option value="">Semua</option>
+              <option value="Baru">Baru</option>
+              <option value="Diverifikasi">Diverifikasi</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label for="f-kategori">Kategori</label>
+            <select id="f-kategori" class="input"><option value="">Semua</option></select>
+          </div>
+          <div class="form-grup">
+            <label for="f-prioritas">Prioritas</label>
+            <select id="f-prioritas" class="input">
+              <option value="">Semua</option>
+              <option value="Urgent">Urgent</option>
+              <option value="High">High</option>
+              <option value="Normal">Normal</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label for="f-kanal">Kanal Masuk</label>
+            <select id="f-kanal" class="input">
+              <option value="">Semua</option>
+              <option value="Portal Online">Portal Online</option>
+              <option value="Tatap Muka">Tatap Muka</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Email">Email</option>
+              <option value="Surat">Surat</option>
+            </select>
+          </div>
+          <div class="form-grup">
+            <label for="f-urut">Urutkan</label>
+            <select id="f-urut" class="input">
+              <option value="">Terbaru</option>
+              <option value="prioritas">Prioritas (Urgent dulu)</option>
+            </select>
+          </div>
+          <button type="button" class="tombol tombol-sekunder" id="tombol-refresh" title="Muat ulang"><i data-lucide="refresh-cw"></i></button>
+        </div>
+
+        <div id="isi-tabel"></div>
+        <div class="paginasi" id="paginasi"></div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/pengaduan.js" defer></script>
+</body>
+</html>

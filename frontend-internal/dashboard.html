@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+  <script src="vendor/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Dashboard Pengaduan</h1>
+      </header>
+
+      <main class="isi-staf">
+        <div class="notif-strip" id="notif-strip" hidden>
+          <button class="notif-bell" id="notif-bell" type="button" aria-label="Notifikasi masuk">
+            <i data-lucide="bell"></i><span class="notif-badge" id="notif-badge" hidden>0</span>
+          </button>
+          <div class="notif-marquee"><div class="notif-track" id="notif-track"></div></div>
+        </div>
+
+        <div class="grid-statistik" id="grid-statistik">
+          <div class="kartu-statistik"><span class="spinner"></span></div>
+        </div>
+
+        <div class="grid-grafik">
+          <div class="kotak-grafik">
+            <h3>Pengaduan per Kategori</h3>
+            <div class="wadah-grafik"><canvas id="grafik-kategori" aria-label="Grafik pengaduan per kategori"></canvas></div>
+          </div>
+          <div class="kotak-grafik">
+            <h3>Pengaduan per Prioritas</h3>
+            <div class="wadah-grafik"><canvas id="grafik-prioritas" aria-label="Grafik pengaduan per prioritas"></canvas></div>
+          </div>
+          <div class="kotak-grafik">
+            <h3>Pengaduan per Status</h3>
+            <div class="wadah-grafik"><canvas id="grafik-status" aria-label="Grafik pengaduan per status"></canvas></div>
+          </div>
+          <div class="kotak-grafik">
+            <h3>Pengaduan per Kanal Masuk</h3>
+            <div class="wadah-grafik"><canvas id="grafik-kanal" aria-label="Grafik pengaduan per kanal masuk"></canvas></div>
+          </div>
+          <div class="kotak-grafik">
+            <h3>Ringkasan Layanan</h3>
+            <div id="ringkasan-layanan" class="kecil" style="display:grid;gap:10px"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/dashboard.js" defer></script>
+</body>
+</html>

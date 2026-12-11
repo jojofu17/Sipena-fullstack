@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Detail Pengaduan | SIPENA BPS — Portal Internal</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/staff.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="tata-staf">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="konten-staf">
+      <header class="header-staf">
+        <button class="tombol-menu-sisi" id="tombol-menu-sisi" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <h1>Detail Pengaduan</h1>
+      </header>
+
+      <main class="isi-staf">
+        <a href="pengaduan.html" class="kecil" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:14px">
+          <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali ke daftar
+        </a>
+        <div id="isi-detail">
+          <div class="pemuat"><span class="spinner"></span> Memuat detail pengaduan...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/staff-detail.js" defer></script>
+</body>
+</html>

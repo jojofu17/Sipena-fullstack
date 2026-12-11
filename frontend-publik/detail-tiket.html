@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Tiket | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten">
+    <a href="tiket-saya.html" class="kecil" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:14px">
+      <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Kembali ke Tiket Saya
+    </a>
+
+    <div id="isi-detail">
+      <div class="pemuat"><span class="spinner"></span> Memuat detail tiket...</div>
+    </div>
+  </main>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/detail-tiket.js" defer></script>
+</body>
+</html>

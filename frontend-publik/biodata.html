@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Pelapor | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Biodata Pelapor</h1>
+        <p>Data identitas pelapor yang wajib dilengkapi sebelum membuat pengaduan.</p>
+      </div>
+    </div>
+
+    <div id="pemberitahuan"></div>
+
+    <div class="kartu">
+      <div class="strip-biodata">
+        <i data-lucide="shield-alert"></i>
+        <div>
+          <b>Biodata wajib diisi.</b> Pengaduan hanya dapat dibuat setelah biodata lengkap.
+          Sesuai kebijakan kepelabuhanan data, biodata ini <b>hanya dapat dilihat oleh
+          Administrator</b> BPS &mdash; petugas unit kerja tidak memiliki akses ke data pribadi Anda.
+        </div>
+      </div>
+
+      <form id="form-biodata" novalidate>
+        <div class="grid-biodata">
+          <div class="form-grup">
+            <label for="no_hp" class="wajib">Nomor HP / WhatsApp Aktif</label>
+            <input type="tel" id="no_hp" name="no_hp" class="input" placeholder="081234567890" autocomplete="tel">
+            <div class="bantuan-form">Dipakai admin menghubungi Anda bila laporan perlu klarifikasi cepat.</div>
+            <div class="pesan-error" id="error-no_hp"></div>
+          </div>
+          <div class="form-grup">
+            <label for="provinsi" class="wajib">Provinsi Domisili</label>
+            <select id="provinsi" name="provinsi" class="input">
+              <option value="">-- Pilih provinsi --</option>
+              <option>Aceh</option><option>Bali</option><option>Banten</option><option>Bengkulu</option>
+              <option>DI Yogyakarta</option><option>DKI Jakarta</option><option>Gorontalo</option><option>Jambi</option>
+              <option>Jawa Barat</option><option>Jawa Tengah</option><option>Jawa Timur</option>
+              <option>Kalimantan Barat</option><option>Kalimantan Selatan</option><option>Kalimantan Tengah</option>
+              <option>Kalimantan Timur</option><option>Kalimantan Utara</option>
+              <option>Kepulauan Bangka Belitung</option><option>Kepulauan Riau</option>
+              <option>Lampung</option><option>Maluku</option><option>Maluku Utara</option>
+              <option>Nusa Tenggara Barat</option><option>Nusa Tenggara Timur</option>
+              <option>Papua</option><option>Papua Barat</option><option>Papua Barat Daya</option>
+              <option>Papua Pegunungan</option><option>Papua Selatan</option><option>Papua Tengah</option>
+              <option>Riau</option><option>Sulawesi Barat</option><option>Sulawesi Selatan</option>
+              <option>Sulawesi Tengah</option><option>Sulawesi Tenggara</option><option>Sulawesi Utara</option>
+              <option>Sumatera Barat</option><option>Sumatera Selatan</option><option>Sumatera Utara</option>
+            </select>
+            <div class="pesan-error" id="error-provinsi"></div>
+          </div>
+          <div class="form-grup">
+            <label for="kabupaten_kota" class="wajib">Kabupaten / Kota Domisili</label>
+            <input type="text" id="kabupaten_kota" name="kabupaten_kota" class="input"
+              placeholder="Contoh: Bandar Lampung" autocomplete="address-level2" maxlength="100">
+            <div class="bantuan-form">Tulis sendiri kabupaten/kota tempat tinggal Anda (sesuai SOP identitas wajib; tidak ada daftar pilihan &mdash; bebas sesuai domisili).</div>
+            <div class="pesan-error" id="error-kabupaten_kota"></div>
+          </div>
+          <div class="form-grup">
+            <label for="jenis_kelamin" class="wajib">Jenis Kelamin</label>
+            <select id="jenis_kelamin" name="jenis_kelamin" class="input" required>
+              <option value="">-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+            <div class="pesan-error" id="error-jenis_kelamin"></div>
+          </div>
+          <div class="form-grup">
+            <label for="tanggal_lahir" class="wajib">Tanggal Lahir</label>
+            <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="input" autocomplete="bday">
+            <div class="pesan-error" id="error-tanggal_lahir"></div>
+          </div>
+          <div class="form-grup">
+            <label for="pendidikan" class="wajib">Pendidikan Terakhir</label>
+            <select id="pendidikan" name="pendidikan" class="input" required>
+              <option value="">-- Pilih --</option>
+              <option value="Tidak/Belum Sekolah">Tidak/Belum Sekolah</option>
+              <option value="SD/Sederajat">SD/Sederajat</option>
+              <option value="SMP/Sederajat">SMP/Sederajat</option>
+              <option value="SMA/SMK/Sederajat">SMA/SMK/Sederajat</option>
+              <option value="Diploma">Diploma</option>
+              <option value="Sarjana (S1)">Sarjana (S1)</option>
+              <option value="Magister (S2)">Magister (S2)</option>
+              <option value="Doktor (S3)">Doktor (S3)</option>
+            </select>
+            <div class="pesan-error" id="error-pendidikan"></div>
+          </div>
+          <div class="form-grup">
+            <label for="pekerjaan" class="wajib">Pekerjaan</label>
+            <input type="text" id="pekerjaan" name="pekerjaan" class="input" maxlength="100"
+              placeholder="Contoh: PNS, Karyawan Swasta, Wirausaha, Pelajar/Mahasiswa">
+            <div class="pesan-error" id="error-pekerjaan"></div>
+          </div>
+        </div>
+        <div class="form-grup">
+          <label for="alamat" class="wajib">Alamat Jalan (jalan, nomor, RT/RW, kecamatan)</label>
+          <textarea id="alamat" name="alamat" class="input" rows="3" maxlength="200"
+            placeholder="Jalan, nomor rumah/RT/RW, kecamatan... (minimal 10 karakter)"></textarea>
+          <div class="pesan-error" id="error-alamat"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button type="submit" class="tombol tombol-primer" id="tombol-simpan">
+            <i data-lucide="save"></i> Simpan Biodata
+          </button>
+          <a href="tiket-saya.html" class="tombol tombol-sekunder" id="tombol-kembali">Batal</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/biodata.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Pengguna | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="konten panduan-wrap">
+    <div class="kepala-halaman">
+      <div>
+        <h1>Panduan Penggunaan</h1>
+        <p>Cara menggunakan kanal pengaduan SIPENA BPS dari pendaftaran akun hingga tiket selesai ditangani.</p>
+      </div>
+      <a href="buat-pengaduan.html" class="tombol tombol-primer"><i data-lucide="pen-line"></i> Buat Pengaduan</a>
+    </div>
+
+    <!-- ===== 1. Daftar akun ===== -->
+    <section class="kartu panduan-blok" id="daftar">
+      <h2><span class="no-panduan">1</span> Mendaftar dan Melengkapi Biodata</h2>
+      <ol class="langkah-bilangan">
+        <li>Buka halaman <a href="register.html">Registrasi</a>, isi <b>Nama Lengkap</b> (minimal 3 karakter), <b>email aktif</b>, dan <b>kata sandi</b> (minimal 8 karakter, kombinasi huruf dan angka).</li>
+        <li>Klik <b>Daftar</b>. Akun langsung aktif tanpa verifikasi email — Anda diarahkan ke halaman masuk.</li>
+        <li>Masuk untuk pertama kali, lalu lengkapi <b>biodata wajib</b>: nomor HP/WhatsApp aktif, provinsi, kabupaten/kota, dan alamat domisili — sesuai identitas wajib pelapor menurut SOP.</li>
+      </ol>
+      <div class="callout callout-info"><i data-lucide="shield-alert"></i>
+        <span>Biodata wajib diisi satu kali sebelum dapat membuat pengaduan. Sesuai kebijakan kepelabuhanan data, biodata <b>hanya dapat dilihat Administrator</b> BPS — petugas unit kerja tidak memiliki akses ke data pribadi Anda.</span>
+      </div>
+    </section>
+
+    <!-- ===== 2. Buat pengaduan ===== -->
+    <section class="kartu panduan-blok" id="buat-pengaduan">
+      <h2><span class="no-panduan">2</span> Membuat Pengaduan dan Melampirkan Bukti</h2>
+      <ol class="langkah-bilangan">
+        <li>Masuk, lalu buka <a href="buat-pengaduan.html">Buat Pengaduan</a>. Identitas Anda (nama, email, no. HP/WA, dan domisili dari biodata) otomatis menyertai laporan.</li>
+        <li>Pilih <b>Kategori Laporan</b>: <b>Pengaduan</b> untuk keluhan layanan, <b>Aspirasi</b> untuk usulan dan masukan, <b>Permintaan Informasi</b> untuk permohonan data statistik, atau <b>Whistleblowing System (WBS)</b>. Memilih <b>WBS</b> akan menampilkan tautan <a href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener">WBS pusat BPS</a> — buka tautannya, kirim laporan di sana, lalu centang konfirmasi dan klik kirim agar tercatat sebagai rekap internal.</li>
+        <li>Pilih <b>Tingkat Urgensi</b>: <b>Urgent</b>, <b>High</b>, atau <b>Normal</b> (tidak berlaku untuk kategori WBS). Urgensi menentukan urutan antrean dan dapat disesuaikan admin saat verifikasi; batas waktu setiap tahap mengikuti SOP dalam hari kerja.</li>
+        <li>Tulis <b>kronologi</b> selengkap mungkin — minimal 20 karakter, maksimal 5.000 karakter (tidak berlaku untuk kategori WBS; cukup catatan opsional).</li>
+        <li>Seret atau pilih <b>berkas bukti</b> — <b>wajib untuk kategori Pengaduan</b> (opsional untuk Aspirasi/Permintaan Informasi): JPG, PNG, atau PDF, maksimal <b>5 MB per berkas</b>, maksimal <b>3 berkas</b>. Contoh bukti: tangkapan layar, foto, atau dokumen pendukung seperti surat pengantar.</li>
+        <li>Klik <b>Kirim Pengaduan</b>. Halaman sukses akan menampilkan nomor tiket Anda.</li>
+      </ol>
+      <div class="callout callout-info"><i data-lucide="upload-cloud"></i>
+        <span>Berkas ditolak bila formatnya dipalsukan (mis. berkas .exe diubah namanya menjadi .jpg) — server memeriksa isi sebenarnya dari berkas, bukan hanya namanya.</span>
+      </div>
+    </section>
+
+    <!-- ===== 3. Nomor tiket ===== -->
+    <section class="kartu panduan-blok" id="nomor-tiket">
+      <h2><span class="no-panduan">3</span> Memahami Nomor Tiket</h2>
+      <p>Setiap pengaduan mendapat nomor format <b>BPS-TANGGAL-KODE</b>, contoh <b>BPS-20261120-A7K4</b>: tanggal pelaporan ditambah 4 karakter acak (lebih dari 1 juta kombinasi per hari) sehingga sulit ditebak dan privasi Anda tetap terjaga. Nomor ini langsung tampil setelah laporan dikirim dan tersimpan di portal Anda.</p>
+      <ul class="daftar-centang">
+        <li><i data-lucide="copy"></i> Salin dan simpan nomor tiket; dapat dipakai mencari tiket di halaman <a href="tiket-saya.html">Tiket Saya</a>.</li>
+        <li><i data-lucide="bell-ring"></i> Notifikasi muncul di lonceng portal saat ada tanggapan dan setiap perubahan status tiket.</li>
+        <li><i data-lucide="lock"></i> Tiket hanya dapat dibuka oleh Anda sebagai pemiliknya.</li>
+      </ul>
+    </section>
+
+    <!-- ===== 4. Alur SOP ===== -->
+    <section class="kartu panduan-blok" id="status">
+      <h2><span class="no-panduan">4</span> Alur dan Batas Waktu Menurut SOP</h2>
+      <div class="panduan-status">
+        <div><span class="badge badge-status-baru">1. Tulis Laporan</span><p>Pelapor menuliskan keluhan/aspirasi dengan jelas dan lengkap, disertai identitas wajib: nama lengkap, nomor telepon/WhatsApp aktif, email aktif, dan alamat domisili (minimal kabupaten/kota + provinsi).</p></div>
+        <div><span class="badge badge-status-diverifikasi">2. Verifikasi (maks. 3 hari)</span><p>Admin memeriksa kejelasan substansi, kelengkapan identitas, dan bukti. Bila lengkap, laporan diteruskan ke unit berwenang paling lambat 3 hari sejak diterima; bila kurang, pelapor diminta melengkapi data.</p></div>
+        <div><span class="badge badge-status-diproses">3. Tindak Lanjut (maks. 5 hari)</span><p>Unit berwenang menganalisis, melakukan koordinasi/pengecekan, lalu membalas laporan beserta bukti tindak lanjut paling lambat 5 hari sejak laporan diteruskan.</p></div>
+        <div><span class="badge badge-status-baru">4. Tanggapan Pelapor</span><p>Pelapor dapat menanggapi balasan instansi. Tiket ditutup otomatis bila tidak ada balasan pelapor dalam <b>3 hari kerja</b> setelah catatan tindak lanjut atau <b>5 hari kerja</b> setelah balasan petugas. Bila pelapor membalas, timer dibatalkan dan petugas meninjau kembali.</p></div>
+        <div><span class="badge badge-status-selesai">5. Selesai</span><p>Tiket ditutup oleh petugas/admin setelah tindak lanjut tuntas, atau otomatis karena batas balasan terlewati. Riwayat penanganan diarsipkan sebagai bahan evaluasi layanan.</p></div>
+      </div>
+      <div class="panduan-status" style="margin-top:12px">
+        <div><span class="badge badge-status-baru">Baru</span><p>Laporan diterima sistem dan menunggu verifikasi admin (maksimal 3 hari sesuai SOP). Bila lewat batas, indikator SLA pada tiket memerah.</p></div>
+        <div><span class="badge badge-status-diverifikasi">Diverifikasi</span><p>Admin memvalidasi laporan dan mendisposisikan ke unit kerja terkait; admin dapat menyesuaikan urgensi bila diperlukan.</p></div>
+        <div><span class="badge badge-status-diproses">Diproses</span><p>Petugas unit tujuan sedang menangani laporan. Anda tetap dapat berkirim balasan.</p></div>
+        <div><span class="badge badge-status-selesai">Selesai</span><p>Laporan tuntas ditangani; waktu penyelesaian dicatat. Tiket sudah tidak dapat dibalas.</p></div>
+        <div><span class="badge badge-status-ditolak">Ditolak</span><p>Laporan tidak dapat diproses (lihat bagian 6). Alasan penolakan ditampilkan pada tiket.</p></div>
+      </div>
+      <p class="kecil teks-abu">Alur: Baru &rarr; Diverifikasi &rarr; Diproses &rarr; Selesai. Setiap perubahan status tercatat pada <i>timeline</i> di halaman detail tiket, lengkap dengan waktu dan nama petugasnya.</p>
+    </section>
+
+    <!-- ===== SOP Dokumen Resmi ===== -->
+    <section class="kartu panduan-blok" id="sop-dokumen">
+      <h2><span class="no-panduan">5</span> SOP Penanganan Pengaduan (Dokumen Resmi)</h2>
+      <p>Ringkasan <b>Standard Operating Procedure (SOP) Penanganan Pengaduan</b> yang dijalankan
+        Unit PST BPS Kota Bandar Lampung melalui SIPENA. Ringkasan ini menjadi acuan resmi bagi
+        pelapor maupun petugas &mdash; seluruh batas waktu pada sistem mengikuti angka di bawah.</p>
+
+      <div class="grid-tips">
+        <div class="kartu-mini"><i data-lucide="book-open"></i><div><b>Pengertian.</b> Pengaduan adalah penyampaian keluhan, aspirasi, permintaan informasi, atau laporan dugaan penyimpangan masyarakat atas penyelenggaraan layanan statistik BPS yang disampaikan melalui kanal resmi.</div></div>
+        <div class="kartu-mini"><i data-lucide="target"></i><div><b>Tujuan.</b> Menjamin setiap laporan ditangani secara cepat, transparan, dan akuntabel: nomor tiket tercatat, status terpantau, batas waktu tiap tahap terukur, dan hasil tindak lanjut sampai kepada pelapor.</div></div>
+        <div class="kartu-mini"><i data-lucide="map"></i><div><b>Ruang Lingkup.</b> Empat kategori layanan: <b>Pengaduan</b>, <b>Aspirasi</b>, <b>Permintaan Informasi</b>, dan <b>Whistleblowing System (WBS)</b>. Kategori WBS menampilkan tautan <a href="https://pengaduan.web.bps.go.id/wbs/beranda" target="_blank" rel="noopener">WBS pusat BPS</a>; laporan dikirim di sana, lalu konfirmasi "sudah membuka" dikirim dari SIPENA dan direkap untuk internal. Laporan di luar lingkup (mis. kejahatan umum/sengketa warga) ditolak dengan alasan dan diarahkan ke instansi yang berwenang.</div></div>
+      </div>
+
+      <p style="margin:14px 0 8px"><b>Standar layanan per tahap</b> (SLA resmi menurut SOP):</p>
+      <div style="overflow-x:auto">
+        <table class="tabel">
+          <thead>
+            <tr><th>Tahap</th><th>Uraian</th><th>Batas Waktu</th><th>Output</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>1. Penerimaan</b></td>
+              <td>Pelapor menyampaikan laporan dengan identitas wajib (nama lengkap, no. HP/WA, email, domisili) dan <b>lampiran bukti</b> (wajib untuk kategori Pengaduan).</td>
+              <td>Langsung / otomatis</td>
+              <td>Nomor tiket <b>BPS-YYYYMMDD-XXXX</b> + status <b>Baru</b></td>
+            </tr>
+            <tr>
+              <td><b>2. Verifikasi</b></td>
+              <td>Admin memeriksa kejelasan substansi, kelengkapan identitas, dan bukti; laporan diteruskan ke unit berwenang atau ditolak dengan alasan tertulis.</td>
+              <td>Maksimal <b>3 hari kerja</b> sejak diterima</td>
+              <td>Status <b>Diverifikasi</b> + disposisi unit (urgensi dapat disesuaikan admin), atau <b>Ditolak</b> dengan alasan</td>
+            </tr>
+            <tr>
+              <td><b>3. Tindak lanjut</b></td>
+              <td>Unit berwenang menganalisis substansi, berkoordinasi/pengecekan, lalu membalas laporan disertai bukti tindak lanjut (foto/video dokumentasi).</td>
+              <td>Maksimal <b>5 hari kerja</b> sejak diteruskan</td>
+              <td>Balasan + dokumentasi pada tiket</td>
+            </tr>
+            <tr>
+              <td><b>4. Tanggapan pelapor</b></td>
+              <td>Pelapor menanggapi balasan. Bila sanggah, petugas meninjau kembali; bila tidak ada tanggapan hingga batas, tiket ditutup otomatis.</td>
+              <td><b>3 hari kerja</b> setelah catatan tindak lanjut / <b>5 hari kerja</b> setelah balasan</td>
+              <td>Konfirmasi/sanggahan pelapor pada tiket</td>
+            </tr>
+            <tr>
+              <td><b>5. Penutupan</b></td>
+              <td>Tiket ditutup oleh petugas/admin setelah tindak lanjut tuntas, atau otomatis karena batas balasan terlewati.</td>
+              <td>&mdash;</td>
+              <td>Status <b>Selesai</b>; riwayat terarsip untuk evaluasi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin:14px 0 8px"><b>Kanal layanan resmi</b> (empat kanal manual dicatat staf, portal online otomatis):</p>
+      <ul class="daftar-centang">
+        <li><i data-lucide="monitor"></i> <b>Portal Online</b> &mdash; pelapor mendaftar dan membuat pengaduan langsung di portal publik SIPENA (identitas terjaga lewat biodata wajib).</li>
+        <li><i data-lucide="users"></i> <b>Tatap Muka</b> &mdash; laporan disampaikan di loket PST; staf mencatatnya lewat menu Tambah Pengaduan.</li>
+        <li><i data-lucide="message-circle"></i> <b>WhatsApp</b> &mdash; laporan melalui WhatsApp resmi PST; tangkapan layar percakapan dilampirkan.</li>
+        <li><i data-lucide="mail"></i> <b>Email</b> &mdash; laporan melalui email resmi PST; isi surat elektronik direkap ke tiket.</li>
+        <li><i data-lucide="file-text"></i> <b>Surat</b> &mdash; laporan tertulis resmi; dokumen dipindai sebagai lampiran bukti.</li>
+      </ul>
+      <div class="callout callout-info"><i data-lucide="paperclip"></i>
+        <span><b>Lampiran bukti wajib bagi pelapor</b> pada kanal portal: minimal <b>1 berkas</b> (JPG, PNG, atau PDF; maksimal 3 berkas) &mdash; pengaduan tanpa bukti tidak dapat dikirim. Kanal lain (SMS, telepon, media sosial) <b>tidak</b> merupakan kanal resmi penerimaan laporan.</span>
+      </div>
+      <div class="callout callout-perhatian"><i data-lucide="gauge"></i>
+        <span><b>Indikator kinerja layanan</b> yang dipantau pada dashboard dan laporan: persentase tiket terverifikasi &le; 3 hari, persentase tindak lanjut &le; 5 hari, dan rata-rata hari penyelesaian. Rekapitulasi dievaluasi berkala sebagai bahan perbaikan layanan.</span>
+      </div>
+    </section>
+
+
+    <!-- ===== 5. Membalas ===== -->
+    <section class="kartu panduan-blok" id="membalas">
+      <h2><span class="no-panduan">6</span> Membalas Petugas dan Melihat Dokumentasi</h2>
+      <ol class="langkah-bilangan">
+        <li>Buka tiket dari <a href="tiket-saya.html">Tiket Saya</a> atau pencarian nomor tiket.</li>
+        <li>Setelah petugas membalas, Anda punya <b>batas balasan dalam hari kerja</b> (3 hari kerja setelah catatan tindak lanjut, 5 hari kerja setelah balasan) yang tampil di halaman tiket. Bila terlewati tanpa balasan Anda, tiket ditutup otomatis.</li>
+        <li>Gunakan kolom <b>Tambah Balasan</b> untuk menjawab atau menambah informasi selama tiket belum Selesai/Ditolak. Balasan maksimal 2.000 karakter.</li>
+        <li>Petugas dapat mengirim <b>balasan</b> maupun <b>catatan tindak lanjut berikut dokumentasi foto/video hasil proses</b> (MP4/WebM maksimal 25 MB). Dokumentasi tampil di percakapan dan dapat Anda unduh.</li>
+      </ol>
+      <div class="callout callout-perhatian"><i data-lucide="lock"></i>
+        <span>Tiket berstatus <b>Selesai</b> atau <b>Ditolak</b> tidak dapat dibalas lagi. Bila penyelesaian dirasa belum tuntas, ajukan pengaduan baru merujuk nomor tiket lama.</span>
+      </div>
+    </section>
+
+    <!-- ===== 6. Penolakan ===== -->
+    <section class="kartu panduan-blok" id="penolakan">
+      <h2><span class="no-panduan">7</span> Jika Pengaduan Ditolak dan Cara Mengajukan Ulang</h2>
+      <p>Penolakan hanya terjadi pada tahap verifikasi (dari status <b>Baru</b>) dan <b>selalu disertai alasan tertulis</b> yang tampil pada tiket dan di lonceng notifikasi Anda. Penyebab yang umum:</p>
+      <ul class="daftar-centang">
+        <li><i data-lucide="alert-triangle"></i> Kronologi terlalu singkat: tanpa waktu, lokasi, nama layanan/data, atau nomor referensi.</li>
+        <li><i data-lucide="alert-triangle"></i> Tidak ada bukti pendukung untuk dugaan pelanggaran (mis. dugaan penyimpangan petugas).</li>
+        <li><i data-lucide="alert-triangle"></i> Pengaduan di luar lingkup layanan BPS.</li>
+      </ul>
+      <p><b>Cara mengajukan ulang:</b> buat pengaduan baru melalui <a href="buat-pengaduan.html">Buat Pengaduan</a>, lalu lengkapi bagian yang dituding pada alasan penolakan — cantumkan kronologi lebih rinci (apa, kapan, di mana) dan lampirkan bukti bila ada. Anda boleh menyebut nomor tiket lama sebagai rujukan.</p>
+    </section>
+
+    <!-- ===== 7. Tips ===== -->
+    <section class="kartu panduan-blok" id="tips">
+      <h2><span class="no-panduan">8</span> Tips Menulis Kronologi yang Baik</h2>
+      <div class="grid-tips">
+        <div class="kartu-mini"><i data-lucide="calendar-clock"></i><div><b>Sebutkan waktu.</b> "Selasa, 4 November pukul 09.00" jauh lebih membantu daripada "beberapa hari lalu".</div></div>
+        <div class="kartu-mini"><i data-lucide="file-search"></i><div><b>Sebutkan layanan/data.</b> Judul publikasi, jenis tabel, atau nomor permohonan yang bermasalah.</div></div>
+        <div class="kartu-mini"><i data-lucide="paperclip"></i><div><b>Lampirkan bukti (wajib).</b> Tangkapan layar atau foto dokumen mempercepat verifikasi — pengaduan tanpa bukti tidak dapat dikirim.</div></div>
+        <div class="kartu-mini"><i data-lucide="separator-vertical"></i><div><b>Urutkan kejadian.</b> Kronologi berurutan dari awal hingga saat pengaduan dibuat.</div></div>
+      </div>
+    </section>
+
+    <!-- ===== 8. FAQ ===== -->
+    <section class="kartu panduan-blok" id="faq">
+      <h2><span class="no-panduan">9</span> Pertanyaan yang Sering Diajukan</h2>
+      <div class="faq">
+        <details>
+          <summary>Lupa kata sandi, bagaimana?</summary>
+          <p>Buka <a href="lupa-sandi.html">Lupa Kata Sandi</a> dan masukkan email terdaftar. SIPENA berjalan tanpa layanan email, jadi permintaan Anda dicatat (berlaku <b>1 jam</b>) dan diselesaikan bersama petugas BPS PST.</p>
+        </details>
+        <details>
+          <summary>Bagaimana proses reset kata sandi berjalan tanpa email?</summary>
+          <p>Setelah mengajukan permintaan di halaman <a href="lupa-sandi.html">Lupa Kata Sandi</a>, hubungi petugas BPS PST dan sebutkan email terdaftar Anda. Petugas memverifikasi identitas lalu membantu pengaturan ulang kata sandi.</p>
+        </details>
+        <details>
+          <summary>Mengapa saya tidak bisa membuat pengaduan?</summary>
+          <p>Kemungkinan besar <b>biodata belum lengkap</b>. Buka halaman <a href="biodata.html">Biodata</a>, isi nomor HP/WhatsApp, provinsi, kabupaten/kota, dan alamat domisili. Setelah tersimpan, pembuatan pengaduan langsung terbuka.</p>
+        </details>
+        <details>
+          <summary>Bukti tidak bisa diunggah?</summary>
+          <p>Periksa: (1) format harus JPG, PNG, atau PDF; (2) ukuran maksimal 5 MB per berkas; (3) maksimal 3 berkas; (4) berkas harus asli — berkas yang diubah namanya (mis. .exe menjadi .jpg) ditolak sistem.</p>
+        </details>
+        <details>
+          <summary>Tiket tidak ditemukan saat dicari lewat nomor?</summary>
+          <p>Pastikan formatnya <b>BPS-TANGGAL-KODE</b> (contoh: BPS-20261120-A7K4); nomor tiket lama format BPS-XXXXXX juga tetap dikenali. Pencarian nomor tiket hanya menemukan tiket milik akun Anda sendiri; tiket orang lain memang sengaja tidak dapat dilihat.</p>
+        </details>
+        <details>
+          <summary>Apakah data saya aman?</summary>
+          <p>Kata sandi disimpan dalam bentuk <i>hash</i> (bukan teks asli), komunikasi dilindungi sesi berbatas waktu, dan berkas bukti hanya dapat diunduh melalui tautan khusus yang memeriksa hak akses Anda.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:0 20px 40px;color:var(--teks-2);font-size:13px">
+    Badan Pusat Statistik Kota Bandar Lampung — Jl. Sutan Syahrir No. 30, Pahoman, Bandar Lampung<br>
+    Sistem Pengaduan Masyarakat (Unit PST) &middot; SIPENA BPS
+  </footer>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/beranda.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Pelapor | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-layar">
+    <aside class="auth-branding">
+      <div>
+        <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+        <h1>Buat Akun Pelapor</h1>
+        <p>Satu akun untuk membuat pengaduan, melampirkan bukti, dan berdiskusi dengan petugas lewat tiket.</p>
+        <ul>
+          <li><i data-lucide="user-check"></i> Registrasi mandiri, gratis, dan hanya butuh email.</li>
+          <li><i data-lucide="zap"></i> Akun langsung aktif setelah mendaftar — tanpa verifikasi email.</li>
+          <li><i data-lucide="id-card"></i> Setelah akun aktif, lengkapi biodata (wajib) — hanya admin BPS yang dapat melihatnya.</li>
+          <li><i data-lucide="lock"></i> Kata sandi disimpan dalam bentuk hash (bcrypt), bukan teks asli.</li>
+          <li><i data-lucide="ticket"></i> Nomor tiket acak sulit ditebak untuk menjaga privasi.</li>
+        </ul>
+      </div>
+      <p class="kecil" style="opacity:.7">&copy; 2026 Badan Pusat Statistik Kota Bandar Lampung</p>
+    </aside>
+
+    <main class="auth-panel">
+      <h2>Registrasi</h2>
+      <p class="petunjuk">Registrasi menghasilkan akun pelapor untuk menyampaikan dan memantau pengaduan Anda.</p>
+
+      <form id="form-daftar" novalidate>
+        <div class="form-grup">
+          <label for="nama" class="wajib">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" class="input" placeholder="Nama Anda" autocomplete="name" required>
+          <div class="pesan-error" id="error-nama"></div>
+        </div>
+        <div class="form-grup">
+          <label for="email" class="wajib">Email</label>
+          <input type="email" id="email" name="email" class="input" placeholder="nama@email.com" autocomplete="email" required>
+          <div class="pesan-error" id="error-email"></div>
+        </div>
+        <div class="form-grup">
+          <label for="kata_sandi" class="wajib">Kata Sandi</label>
+          <input type="password" id="kata_sandi" name="kata_sandi" class="input" placeholder="Minimal 8 karakter, huruf + angka" autocomplete="new-password" required>
+          <div class="bantuan-form">Minimal 8 karakter, kombinasi huruf dan angka.</div>
+          <div class="pesan-error" id="error-kata_sandi"></div>
+        </div>
+        <div class="form-grup">
+          <label for="konfirmasi" class="wajib">Ulangi Kata Sandi</label>
+          <input type="password" id="konfirmasi" name="konfirmasi" class="input" placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+          <div class="pesan-error" id="error-konfirmasi"></div>
+        </div>
+        <button type="submit" class="tombol tombol-primer tombol-blok" id="tombol-daftar">Daftar</button>
+      </form>
+
+      <div class="auth-ekstra">
+        Sudah punya akun? <a href="login.html">Masuk di sini</a>
+      </div>
+    </main>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/daftar.js" defer></script>
+</body>
+</html>

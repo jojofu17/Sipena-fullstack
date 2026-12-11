@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lupa Kata Sandi | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-layar">
+    <aside class="auth-branding">
+      <div>
+        <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+        <h1>Pemulihan Akun</h1>
+        <p>Masukkan email terdaftar Anda. Permintaan reset dicatat selama 1 jam, lalu diselesaikan bersama petugas BPS.</p>
+        <ul>
+          <li><i data-lucide="shield-check"></i> Permintaan hanya dicatat jika email terdaftar (privasi terjaga).</li>
+          <li><i data-lucide="hourglass"></i> Permintaan reset berlaku 1 jam sejak diajukan.</li>
+        </ul>
+      </div>
+      <p class="kecil" style="opacity:.7">&copy; 2026 Badan Pusat Statistik Kota Bandar Lampung</p>
+    </aside>
+
+    <main class="auth-panel">
+      <h2>Lupa Kata Sandi</h2>
+      <p class="petunjuk">SIPENA berjalan tanpa layanan email. Ajukan permintaan reset, lalu hubungi petugas BPS PST untuk menyelesaikannya.</p>
+
+      <form id="form-lupa" novalidate>
+        <div class="form-grup">
+          <label for="email" class="wajib">Email Terdaftar</label>
+          <input type="email" id="email" name="email" class="input" placeholder="nama@email.com" autocomplete="email" required>
+          <div class="pesan-error" id="error-email"></div>
+        </div>
+        <button type="submit" class="tombol tombol-primer tombol-blok" id="tombol-kirim">Ajukan Reset Kata Sandi</button>
+      </form>
+
+      <div id="hasil-kirim" style="display:none" class="strip-bukti" role="status">
+        <i data-lucide="shield-check" style="color:var(--primer)"></i>
+        <span class="kecil">Permintaan reset dicatat. Hubungi petugas BPS PST dengan menyebutkan email Anda.</span>
+      </div>
+
+      <div class="auth-ekstra"><a href="login.html">&larr; Kembali ke halaman masuk</a></div>
+    </main>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/lupa-sandi.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Kata Sandi | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-layar">
+    <aside class="auth-branding">
+      <div>
+        <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+        <h1>Kata Sandi Baru</h1>
+        <p>Buat kata sandi baru untuk akun Anda. Pastikan kombinasi huruf dan angka agar sulit ditebak.</p>
+      </div>
+      <p class="kecil" style="opacity:.7">&copy; 2026 Badan Pusat Statistik Kota Bandar Lampung</p>
+    </aside>
+
+    <main class="auth-panel">
+      <h2>Buat Kata Sandi Baru</h2>
+      <p class="petunjuk">Tautan reset berlaku 1 jam sejak dikirim.</p>
+
+      <form id="form-reset" novalidate>
+        <div class="form-grup">
+          <label for="kata_sandi" class="wajib">Kata Sandi Baru</label>
+          <input type="password" id="kata_sandi" name="kata_sandi" class="input" placeholder="Minimal 8 karakter, huruf + angka" autocomplete="new-password" required>
+          <div class="pesan-error" id="error-kata_sandi"></div>
+        </div>
+        <div class="form-grup">
+          <label for="konfirmasi" class="wajib">Ulangi Kata Sandi Baru</label>
+          <input type="password" id="konfirmasi" name="konfirmasi" class="input" placeholder="Ulangi kata sandi" autocomplete="new-password" required>
+          <div class="pesan-error" id="error-konfirmasi"></div>
+        </div>
+        <button type="submit" class="tombol tombol-primer tombol-blok" id="tombol-reset">Simpan Kata Sandi Baru</button>
+      </form>
+
+      <div class="auth-ekstra"><a href="login.html">&larr; Kembali ke halaman masuk</a></div>
+    </main>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/reset-sandi.js" defer></script>
+</body>
+</html>

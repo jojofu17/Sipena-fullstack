@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Pelapor | SIPENA BPS</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="auth-layar">
+    <aside class="auth-branding">
+      <div>
+        <img src="assets/logo.svg" alt="Logo SIPENA BPS" class="logo-besar">
+        <h1>SIPENA BPS</h1>
+        <p>Sistem Pengaduan Masyarakat BPS Kota Bandar Lampung — Unit Pelayanan Statistik Terpadu (PST).</p>
+        <ul>
+          <li><i data-lucide="shield-check"></i> Data Anda dilindungi; akses tiket hanya untuk pemiliknya.</li>
+          <li><i data-lucide="bell-ring"></i> Notifikasi realtime di lonceng portal untuk setiap tanggapan dan perubahan status tiket.</li>
+          <li><i data-lucide="timer"></i> Sesuai SOP: verifikasi maks. 3 hari kerja, tindak lanjut maks. 5 hari kerja.</li>
+        </ul>
+      </div>
+      <p class="kecil" style="opacity:.7">&copy; 2026 Badan Pusat Statistik Kota Bandar Lampung</p>
+    </aside>
+
+    <main class="auth-panel">
+      <h2>Masuk Pelapor</h2>
+      <p class="petunjuk">Masuk untuk membuat pengaduan dan memantau tiket Anda.</p>
+
+      <form id="form-masuk" novalidate>
+        <div class="form-grup">
+          <label for="email" class="wajib">Email</label>
+          <input type="email" id="email" name="email" class="input" placeholder="nama@email.com" autocomplete="email" required>
+          <div class="pesan-error" id="error-email"></div>
+        </div>
+        <div class="form-grup">
+          <label for="kata_sandi" class="wajib">Kata Sandi</label>
+          <input type="password" id="kata_sandi" name="kata_sandi" class="input" placeholder="Kata sandi Anda" autocomplete="current-password" required>
+          <div class="pesan-error" id="error-kata_sandi"></div>
+        </div>
+        <button type="submit" class="tombol tombol-primer tombol-blok" id="tombol-masuk">Masuk</button>
+      </form>
+
+      <div class="auth-ekstra">
+        <a href="lupa-sandi.html">Lupa kata sandi?</a>
+        <div class="pemisah">Belum punya akun? <a href="register.html">Daftar sekarang</a></div>
+      </div>
+    </main>
+  </div>
+
+
+
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages/masuk.js" defer></script>
+</body>
+</html>

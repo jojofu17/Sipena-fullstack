@@ -1,0 +1,24 @@
+# Dependensi (pulihkan dengan: npm ci)
+node_modules/
+
+# Rahasia & konfigurasi lokal (contoh aman ada di .env.example)
+.env
+.env.*
+!.env.example
+
+# Berkas unggahan pelapor (data pengguna) — jangan masuk repositori
+uploads/*
+!uploads/.gitkeep
+
+# Backup & dump database
+*.sql.bak
+backup-*.sql
+*.dump
+
+# Log & berkas sistem/editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
